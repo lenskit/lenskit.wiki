@@ -2,4 +2,6 @@
 
 Second major release of LensKit. It includes a number of algorithm improvements, many enhancements to the evaluator, and more.  View the [[http://lenskit.grouplens.org/devel/release-notes.html|snapshot release notes]] for more details.
 
-<<milestone 1.1>>
+=== <<query milestone=1.1&status=open&status=new Remaining Issues>> ===
+
+<<issues milestone=1.1&status=open&status=new>>
