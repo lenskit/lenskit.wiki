@@ -8,6 +8,8 @@ You likely also want to look at the
 [home page](http://lenskit.grouplens.org), which houses release
 information and news.
 
+[mailing list]: https://wwws.cs.umn.edu/mm-cs/listinfo/lenskit
+
 ## I want to use LensKit
 
 Great!
@@ -26,5 +28,14 @@ mailing list.
 [README]: https://bitbucket.org/grouplens/lenskit/overview
 
 - Our [README][] describes how to get the LensKit source code and get
-  it set up in Eclipse.
+it set up in Eclipse.  You probably want to first fork LensKit under
+your BitBucket account so that you have somewhere to push your changes
+for review and merging.
 - Read our [code guidelines](CodeGuidelines).
+- If you are working on a major new feature, we encourage you to
+  discuss on the [mailing list][].
+- When your change is ready, submit a pull request.
+
+When submitting a pull request via BitBucket, you warrant that you
+either own the code or have appropriate authority to submit it, and
+license your changes under LensKit's copyright license (LGPLv2.1+).
