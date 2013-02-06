@@ -1,4 +1,4 @@
-## LensKit Documentation
+## LensKit Recommender Toolkit
 
 LensKit is an open-source toolkit for building, researching, and
 studying recommedner systems. This is the entry point for
