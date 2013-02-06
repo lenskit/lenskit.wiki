@@ -39,6 +39,8 @@ for review and merging.
 - If you are working on a major new feature, we encourage you to
   discuss on the [mailing list][].
 - When your change is ready, submit a pull request.
+- [Key Patterns](KeyPatterns) we use in the LensKit code base
+  (includes some naming convention notes).
 
 When submitting a pull request via BitBucket, you warrant that you
 either own the code or have appropriate authority to submit it, and

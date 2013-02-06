@@ -13,4 +13,3 @@ this is the table of contents and suggested reading order.
     -   [User-User CF](UserUserCF)
 	-   [FunkSVD](FunkSVD)
 	-   [Slope One](SlopeOne)
--   [Key Patterns](KeyPatterns)
