@@ -75,10 +75,13 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 *   Don't use `this` unless it's needed to disambiguate.
 
 ## Object Design
+    
+[equality]: http://www.artima.com/lejava/articles/equality.html
+[strategy]: http://en.wikipedia.org/wiki/Strategy_pattern
 
 *   When it makes sense, objects should be immutable.  Immutability keeps things easy.
-*   Make `equals()` relationships, when defined, well-defined, even if that detracts from their practicality.  If you can't make a usable, well-defined `equals()` method, and need one, the design may need some rethinking.  See [How to Write an Equality Method in Java](http://www.artima.com/lejava/articles/equality.html) for information on some of the nuances of equality methods.  They're really hard to get right.
-*   Prefer composition over inheritance, and the [Strategy pattern](http://en.wikipedia.org/wiki/Strategy_pattern) over protected method overrides.  This is not to say we never use inheritance, but if behavior needs to be configurable, it should be split into a separate strategy interface/component if practical.
+*   Make `equals()` relationships, when defined, well-defined, even if that detracts from their practicality.  If you can't make a usable, well-defined `equals()` method, and need one, the design may need some rethinking.  See [How to Write an Equality Method in Java][equality] for information on some of the nuances of equality methods.  They're really hard to get right.
+*   Prefer composition over inheritance, and the [Strategy pattern][strategy] over protected method overrides.  This is not to say we never use inheritance, but if behavior needs to be configurable, it should be split into a separate strategy interface/component if practical.
 
 ## Unit Tests
 
@@ -104,7 +107,12 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 
 ### Commit Messages
 
-Tim Pope has some [good advice](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html) about commit messages; it's for Git, but applies to Mercurial as well. In LensKit, we don't care as much about 72-char lines, but we do like the short first line for a subject.
+[commits]: http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
+    
+Tim Pope has some [good advice][commits] about commit messages; it's
+written for Git, but applies to Mercurial as well. In LensKit, we
+don't care as much about 72-char lines, but we do like the short first
+line for a subject.
 
 A good commit message should therefore look like this:
 
@@ -116,4 +124,6 @@ More detailed description.
 - but only if it helps explain the project
 ```
 
-If the commit pertains to a ticket, it's good to include `refs #N` somewhere to link the commit to the ticket. That will make Trac automatically associate the changeset with the relevnant ticket.
+If the commit pertains to a ticket, it's good to include `refs #N`
+somewhere to link the commit to the ticket. That will make BitBucket
+automatically associate the commit with the relevant ticket.
