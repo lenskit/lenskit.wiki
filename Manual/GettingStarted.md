@@ -1,28 +1,75 @@
 ## Getting Started with LensKit
 
-Most people who want to work with LensKit will want to use the LensKit libraries to create their own projects, with their own recommenders.  The LensKit libraries make it easier to develop your recommenders and to compare them with world-class implementations of the best-known previously created recommenders, which are already built into LensKit.  This document is focused on getting started building your own LensKit project.
+Most people who want to work with LensKit will want to use the LensKit
+libraries to create their own projects, with their own recommenders.
+The LensKit libraries make it easier to develop your recommenders and
+to compare them with world-class implementations of the best-known
+previously created recommenders, which are already built into LensKit.
+This document is focused on getting started building your own LensKit
+project.
 
-Since LensKit is open source, you can always download the source code and work from there.  However, most users of LensKit will be able to start from the version of LensKit installed in the Maven repository.  With that version you can create your own recommenders and test them against the recommenders built in to LensKit.  You can read about starting with the source code elsewhere in this manual. Here we'll discuss how to use LensKit without having to download the sources.
+Since LensKit is open source, you can always download the source code
+and work from there.  However, most users of LensKit will be able to
+start from the version of LensKit installed in the Maven repository.
+With that version you can create your own recommenders and test them
+against the recommenders built in to LensKit.  You can read about
+starting with the source code elsewhere in this manual. Here we'll
+discuss how to use LensKit without having to download the sources.
 
-Most people will initially use LensKit to compare the performance of several different recommender algorithms, to choose the algorithm that will be best for their purposes.  After choosing an algorithm some users will want to deploy it on a web site.  You can read about how to do that on [[LensKit for Web Sites]].  In the current document we focus on getting started with running experiments.
+Most people will initially use LensKit to compare the performance of
+several different recommender algorithms, to choose the algorithm that
+will be best for their purposes.  After choosing an algorithm some
+users will want to deploy it on a web site.  You can read about how to
+do that in [Web Integration](WebIntegration).  In the current document
+we focus on getting started with running experiments.
 
-Hint: Many setup problems with LensKit arise from not having a Java Development Kit (JDK) installed, or from not having the JAVA_HOME environment variable set correctly.  Please remember that a JDK is different from a Java Runtime Engine (JRE).
+Many setup problems with LensKit arise from not having a Java
+Development Kit (JDK) installed, or from not having the JAVA_HOME
+environment variable set correctly.  Please remember that a JDK is
+different from a Java Runtime Engine (JRE); at this time, you need a
+JDK to use LensKit.
 
 ## Creating a Project
 
-The best way to get started with LensKit is to use Maven3 [[http://maven.apache.org|Apache Maven]] (or a [[MavenCompatibleTool|Maven compatible tool]] to automatically figure out and download all of the Java jars your project will need. 
+[maven]: http://maven.apache.org
+[repo]: http://bitbucket.org/grouplens/lenskit
 
-To get started, create a new Maven project in a convenient directory, using Eclipse, NetBeans, or the Maven command-line. (Eclipse instructions are below.)  Start by using an archetype to generate a populated project.  We have created two archetypes: `lenskit-archetype-simple-analysis` for simple one-directory projects, such as a student class project, and `lenskit-archetype-fancy-analysis` to create more sophisticated projects that use the Maven `src` and `target` directory structures appropriately, and that can scale to multiple evaluation and analysis scripts.  
+The best way to get started with LensKit is to use
+[Apache Maven][maven] (or [compatible tool](MavenTools)) to
+automatically locate and download all of the Java jars your project
+will need.
 
-    '''Note''': if you want to use a development version of LensKit, rather than a released version, you will need to clone the [[https://bitbucket.org/grouplens/lenskit|Mercurial repository]] and run `mvn install` on that prior to creating your project. Any `-SNAPSHOT` version requires this.
+You can create a new Maven project from the command line or with most
+Java IDEs (including Eclipse, NetBeans, and IntelliJ IDEA).  To help
+you get started quickly, we provide two Maven *archetypes* (project
+templates) to set up a new project that uses LensKit to do a
+comparative offline evaluation of recommender algorithms.
 
-    '''Note 2''': While LensKit 1.0.2 contains a simple archetype, it isn't particularly well-debugged. We recommend using the development versions of the archetypes until LensKit 1.1 is released.
+- `lenskit-archetype-simple-analysis` sets up a minimal evaluation
+  project that puts everything in the same directory.
+- `lenskit-archetype-fancy-analysis` creates a more sophisticated
+project that uses the Maven `src` and `target` directory structures
+appropriately, and can scale to multiple evaluation and analysis
+scripts.
+
+<div style="padding: 0 1em;">
+**Note**: if you want to use a development version of LensKit, rather
+than a released version, you will need to clone the
+[Mercurial repository][repo] and
+run `mvn install` on that prior to creating your project. Any
+`-SNAPSHOT` version requires this.
+</div>
+
+<div style="padding: 0 1em;">
+**Note 2**: While LensKit 1.0.2 contains a simple archetype, it isn't
+particularly well-debugged. We recommend using the development
+versions of the archetypes until LensKit 1.1 is released.
+</div>
 
 ### From the command-line
 
 To create the project from the command-line use:
 
-{{{
     mvn archetype:generate \
       -DarchetypeGroupId=org.grouplens.lenskit \
       -DarchetypeArtifactId=lenskit-archetype-simple-analysis \
@@ -31,7 +78,6 @@ To create the project from the command-line use:
       -DgroupId=org.your-org \
       -DartifactId=your-directory-name \
       -Dversion=0.1
-}}}
 
 The first three definitions are the specification of the archetype you
 wish to use to create the new project.  They should all be exactly as
@@ -43,9 +89,8 @@ The last three definitions are the specification of the new project
 you are creating.  In general they can be anything you want.
 
 For cut-and-paste convenience, here's an unformatted version of the same command-line:
-{{{
-mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.1-SNAPSHOT -DinteractiveMode=no -DgroupId=org.your-org -DartifactId=your-directory-name -Dversion=0.1
-}}}
+
+    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.1-SNAPSHOT -DinteractiveMode=no -DgroupId=org.your-org -DartifactId=your-directory-name -Dversion=0.1
 
 Maven will run for a while, after which your new-directory-name will
 exist, already populated with your new project!
