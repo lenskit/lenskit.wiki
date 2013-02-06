@@ -1,6 +1,16 @@
 ## LensKit Manual
 
 The LensKit Manual describes how to use LensKit, and how the various
-algorithms are designed.
+algorithms are designed.  Each section is just a normal wiki page;
+this is the table of contents and suggested reading order.
 
-- [Getting Started](Manual/GettingStarted)
+-   [Getting Started](GettingStarted)
+-   [Configuring LensKit](Configuration)
+-   [Using the Evaluator](Evalutor)
+-   [Common Recommender Components](Components)
+-   [Algorithm Families](Algorithms)
+    -   [Item-Item CF](ItemItemCF)
+    -   [User-User CF](UserUserCF)
+	-   [FunkSVD](FunkSVD)
+	-   [Slope One](SlopeOne)
+-   [Key Patterns](KeyPatterns)

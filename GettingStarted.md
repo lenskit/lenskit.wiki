@@ -300,10 +300,6 @@ Once the recommender engine is created, it can be shared across threads, each of
 The [API documentation][javadoc] provides more information about how
 LensKit works and how to use it.
 
-### Configuring Recommenders
-
-There are many parameters provided by the various LensKit recommenders. Consult their JavaDoc for information on their configurable components, and parameters are typically documented in .params packages.
-
 ### Maven Dependencies
 
 If you prefer to create your maven projects a different way, the necessary dependencies to get started are:
