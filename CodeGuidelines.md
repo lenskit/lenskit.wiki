@@ -28,15 +28,16 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
             }
 
 	This applies for all structures — classes, methods, control structures. If there is a really long method header or class declaration, placing the opening brace on the following line is acceptable.
+
 *   Group closing brace with `else`:
-  {{{
-#!java
-if (someCondition) {
-    foo();
-} else {
-    bar();
-}
-}}}
+
+        ::java
+            if (someCondition) {
+                foo();
+            } else {
+                bar();
+            }
+
 *   All control flow structures (conditionals and loops) must use braces or be entirely (condition and statement) on one line. That is, do this:
 {{{
 #!java
