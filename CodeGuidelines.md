@@ -20,6 +20,7 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 ## Formatting
 
 *   Use 4-space indents, not tabs.  There are some tabs in the code base, but these are deprecated.
+
 *   Put opening brace on the end of the line:
 	    
 	    ::java
@@ -39,32 +40,38 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
             }
 
 *   All control flow structures (conditionals and loops) must use braces or be entirely (condition and statement) on one line. That is, do this:
-{{{
-#!java
-if (someCondition) {
-  foo();
-}
-}}}
-  not this:
-{{{
-#!java
-if (someCondition)
-  foo();
-}}}
-  but this is acceptable:
-{{{
-#!java
-if (someCondition) return;
-}}}
-  The reason for this guideline is that it is easier to review patches that modify conditionals if all conditional statements have braces.
+
+        ::java
+            if (someCondition) {
+                foo();
+            }
+
+    not this:
+
+        ::java
+            if (someCondition)
+                foo();
+
+    but this is acceptable:
+
+        ::java
+            if (someCondition) return;
+
+    The reason for this guideline is that it is easier to review
+    patches that modify conditionals if all conditional statements
+    have braces.
+    
 *   Some spacing rules
     *   Put spaces between `if`, `while`, `for` and the parenthesis (as in previous rule).
     *   Do not put spaces between method name and parenthesis.  Do `this()`, not `this ()`.
     *   Don't put space immediately in parentheses. Do `this(foo)`, not `this( foo )`. Same applies to the parentheses on control structures.
     *   Other spacing in expressions is based on “what's most readable”.  We generally put spaces after commas, but not always.
     *   Put a single space before the opening brace on a line.
+
 *   Wrap lines as appropriate. We prefer lines under 80 characters; longer is OK when most readable, but 120 is too long.
+
 *   Comment when appropriate but no more.  Comments should explain why we need to do something, particularly if it is not obvious, and should explain the strategy used in methods.  We prefer clear code with meaningful names to comments that repeat the code.
+
 *   Don't use `this` unless it's needed to disambiguate.
 
 ## Object Design
