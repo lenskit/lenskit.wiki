@@ -23,4 +23,8 @@ If you've got an itch to scratch with LensKit, scratch it and send a
 pull request.  We also encourage you to discuss your ideas on the
 mailing list.
 
-**TO DO:** import development docs from Trac.
+[README]: https://bitbucket.org/grouplens/lenskit/overview
+
+- Our [README][] describes how to get the LensKit source code and get
+  it set up in Eclipse.
+- Read our [code guidelines](CodeGuidelines).
