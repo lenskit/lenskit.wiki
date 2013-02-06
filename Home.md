@@ -39,3 +39,9 @@ for review and merging.
 When submitting a pull request via BitBucket, you warrant that you
 either own the code or have appropriate authority to submit it, and
 license your changes under LensKit's copyright license (LGPLv2.1+).
+
+### Other Resources
+
+Some various resources useful for developing LensKit:
+
+- [Maven tips](MavenTips)
