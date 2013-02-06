@@ -77,16 +77,16 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 ## Object Design
 
 *   When it makes sense, objects should be immutable.  Immutability keeps things easy.
-*   Make `equals()` relationships, when defined, well-defined, even if that detracts from their practicality.  If you can't make a usable, well-defined `equals()` method, and need one, the design may need some rethinking.  See [[http://www.artima.com/lejava/articles/equality.html|How to Write an Equality Method in Java]] for information on some of the nuances of equality methods.  They're really hard to get right.
-*   Prefer composition over inheritance, and the [[http://en.wikipedia.org/wiki/Strategy_pattern|Strategy pattern]] over protected method overrides.  This is not to say we never do inheritance, but if behavior needs to be configurable, it should be split into a separate strategy interface/component if practical.
+*   Make `equals()` relationships, when defined, well-defined, even if that detracts from their practicality.  If you can't make a usable, well-defined `equals()` method, and need one, the design may need some rethinking.  See [How to Write an Equality Method in Java](http://www.artima.com/lejava/articles/equality.html) for information on some of the nuances of equality methods.  They're really hard to get right.
+*   Prefer composition over inheritance, and the [Strategy pattern](http://en.wikipedia.org/wiki/Strategy_pattern) over protected method overrides.  This is not to say we never use inheritance, but if behavior needs to be configurable, it should be split into a separate strategy interface/component if practical.
 
 ## Unit Tests
 
 *   Use JUnit 4
-*   Prefer assertThat in general
-*   Use assertThat(x, equalTo(y)) for integers
-*   Use assertThat(x, closeTo(y)) for floating point
-*   Use assertThat(x, notANumber()) for NaN comparisons  (notANumber is a GroupLens matcher)
+*   Prefer `assertThat` over `assertEquals` in general
+*   Use `assertThat(x, equalTo(y))` for integers
+*   Use `assertThat(x, closeTo(y))` for floating point
+*   Use `assertThat(x, notANumber())` for NaN comparisons  (`notANumber()` is a GroupLens matcher)
 
 ## Eclipse
 
@@ -96,25 +96,24 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 ## Committing Code
 
 *   Use your name and e-mail address as the author. This can be done in `~/.hgrc`:
-    {{{
-    [ui]
-    username = Michael Ekstrand <ekstrand@cs.umn.edu>
-    }}}
+
+        [ui]
+        username = Michael Ekstrand <ekstrand@cs.umn.edu>
 
 *   Make sure each commit compiles. This isn't a hard requirement, as we're using distributed version control, but it is helpful. `hg bisect` benefits greatly from compiling commits.
 
 ### Commit Messages
 
-Tim Pope has some [http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html good advice] about commit messages; it's for Git, but applies to Mercurial as well. In LensKit, we don't care as much about 72-char lines, but we do like the short first line for a subject.
+Tim Pope has some [good advice](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html) about commit messages; it's for Git, but applies to Mercurial as well. In LensKit, we don't care as much about 72-char lines, but we do like the short first line for a subject.
 
 A good commit message should therefore look like this:
 
-{{{
+```
 Short description (like an e-mail subject)
 
 More detailed description.
 - with bulleted changes
 - but only if it helps explain the project
-}}}
+```
 
 If the commit pertains to a ticket, it's good to include `refs #N` somewhere to link the commit to the ticket. That will make Trac automatically associate the changeset with the relevnant ticket.
