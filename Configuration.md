@@ -22,14 +22,14 @@ factory.bind(RatingPredictor.class).to(ItemItemRatingPredictor.class);
 
 [ItemItemRatingPredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/knn/item/ItemItemRatingPredictor.html
 [RatingPredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/RatingPredictor.html
+[Guice]: https://code.google.com/p/google-guice/
+[WP:DI]: http://en.wikipedia.org/wiki/Dependency_injection
 
-If you are familiar with
-[[WP:Dependency_injection|dependency injection]], particularly with
-[[https://code.google.com/p/google-guice/|Guice]], this line will look
-familiar.  What it does is tell LensKit that we want to use
-[ItemItemRatingPredictor][] as the implementation of the
-[RatingPredictor][] component. When our code then asks the recommender
-for a rating predictor, it will use an
+If you are familiar with [dependency injection][WP:DI], particularly
+with [Guice][], this line will look familiar.  What it does is tell
+LensKit that we want to use [ItemItemRatingPredictor][] as the
+implementation of the [RatingPredictor][] component. When our code
+then asks the recommender for a rating predictor, it will use an
 `ItemItemRatingPredictor`. Likewise, any other components that use a
 `RatingPredictor`, such as an `ItemItemRecommender`, will use the
 `ItemItemRatingPredictor`.
