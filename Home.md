@@ -18,6 +18,8 @@ recommender evaluation project.  Our
 [Getting Started guide](Manual/GettingStarted) has more informaiton on
 getting your first LensKit project up and running.
 
+You are probably also interested in the rest of our [manual](Manual).
+
 ## I want to contribute to LensKit
 
 We love to receive contributions to LensKit.  Our preferred way to
