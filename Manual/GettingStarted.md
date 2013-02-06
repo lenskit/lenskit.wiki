@@ -20,8 +20,8 @@ Most people will initially use LensKit to compare the performance of
 several different recommender algorithms, to choose the algorithm that
 will be best for their purposes.  After choosing an algorithm some
 users will want to deploy it on a web site.  You can read about how to
-do that in [Web Integration](WebIntegration).  In the current document
-we focus on getting started with running experiments.
+do that in [Web Integration](WebIntegration).  This chapter focuses on
+setting up and running offline evaluation experiments.
 
 Many setup problems with LensKit arise from not having a Java
 Development Kit (JDK) installed, or from not having the JAVA_HOME
@@ -92,14 +92,17 @@ For cut-and-paste convenience, here's an unformatted version of the same command
 
     mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.1-SNAPSHOT -DinteractiveMode=no -DgroupId=org.your-org -DartifactId=your-directory-name -Dversion=0.1
 
-Maven will run for a while, after which your new-directory-name will
-exist, already populated with your new project!
-
-This command will create a new Maven project in `your-directory-name`. 
+Maven will run for a while, after which `your-directory-name` will
+exist, populated with your new project!
 
 ### From Eclipse
 
-`File / New / Project ...`  In the resulting dialog make sure `Create a simple project` is *unchecked*, so you can choose an archetype.  On the next dialog click the box `Include snapshot archetypes` if you want the latest lenskit archetypes, and filter for `lenskit`.  Choose the lenskit archetype you want to use to create your project.
+Select ‘File → New → Project …’.  In the resulting dialog make sure
+‘Create a simple project’ is *unchecked*, so you can choose an
+archetype.  On the next dialog click the box ‘Include snapshot
+archetypes’ if you want the latest lenskit archetypes, and filter for
+‘lenskit’.  Choose the lenskit archetype you want to use to create
+your project.
 
 ## Using the Evaluation Plugin
 
