@@ -2,6 +2,16 @@
 
 This page collects various tips and tricks for Maven usage.
 
+### Maven Resources
+
+[MvnByEx]: http://www.sonatype.com/books/mvnex-book/reference/public-book.html
+[MvnRef]: http://www.sonatype.com/books/mvnref-book/reference/public-book.html
+[MvnEcl]: http://www.sonatype.com/developing-with-eclipse-and-maven-book.html
+
+- [Maven by Example][MvnByEx]
+- [Maven: The Complete Reference][MvnRef]
+- [Developing with Eclipse and Maven][MvnEcl]
+
 ### Running Goals
 
 You can use `mvn plugin:goal`, where `plugin` is the name of the

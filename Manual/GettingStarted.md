@@ -295,37 +295,29 @@ Once the recommender engine is created, it can be shared across threads, each of
 
 ## Further Topics
 
-### API Docs
+[javadoc]: http://lenskit.grouplens.org/apidocs/
 
-The [[http://lenskit.grouplens.org/apidocs/|API documentation]] and the [[/browser|sources]] provide more information about how LensKit works and how to use it.
+The [API documentation][javadoc] provides more information about how
+LensKit works and how to use it.
 
 ### Configuring Recommenders
 
 There are many parameters provided by the various LensKit recommenders. Consult their JavaDoc for information on their configurable components, and parameters are typically documented in .params packages.
 
-### Maven reference materials
-
-Maven has a fair amount of documentation at its home page. Sonatype has also provided free online access to some books on it:
-
-* [[http://www.sonatype.com/books/mvnex-book/reference/public-book.html|Maven by Example]]
-* [[http://www.sonatype.com/books/mvnref-book/reference/public-book.html|Maven: The Complete Reference]]
-* [[http://www.sonatype.com/developing-with-eclipse-and-maven-book.html|Developing with Eclipse and Maven]]
-
 ### Maven Dependencies
 
 If you prefer to create your maven projects a different way, the necessary dependencies to get started are:
 
-{{{
-#!xml
-    <dependency>
-      <groupId>org.grouplens.lenskit</groupId>
-      <artifactId>lenskit-core</artifactId>
-      <version>1.0</version>
-    </dependency>
-    <dependency>
-      <!-- to get the k-NN recommenders -->
-      <groupId>org.grouplens.lenskit</groupId>
-      <artifactId>lenskit-knn</artifactId>
-      <version>1.0</version>
-    </dependency>
-}}}
+```xml
+<dependency>
+  <groupId>org.grouplens.lenskit</groupId>
+  <artifactId>lenskit-core</artifactId>
+  <version>1.1-SNAPSHOT</version>
+</dependency>
+<dependency>
+  <!-- to get the k-NN recommenders -->
+  <groupId>org.grouplens.lenskit</groupId>
+  <artifactId>lenskit-knn</artifactId>
+  <version>1.1-SNAPSHOT</version>
+</dependency>
+```
