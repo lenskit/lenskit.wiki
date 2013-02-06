@@ -16,10 +16,9 @@ you can interact with in a LensKit recommender is a component, and
 many of them use other components behind the scenes to do their
 work. In the example code in GettingStarted, we find this line:
 
-{{{
-#!java
+```java
 factory.bind(RatingPredictor.class).to(ItemItemRatingPredictor.class);
-}}}
+```
 
 [ItemItemRatingPredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/knn/item/ItemItemRatingPredictor.html
 [RatingPredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/RatingPredictor.html
