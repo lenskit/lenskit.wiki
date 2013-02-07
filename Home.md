@@ -41,6 +41,7 @@ for review and merging.
 - When your change is ready, submit a pull request.
 - [Key Patterns](KeyPatterns) we use in the LensKit code base
   (includes some naming convention notes).
+- The [Roadmap](Roadmap) is where we plan LensKit releases.
 
 When submitting a pull request via BitBucket, you warrant that you
 either own the code or have appropriate authority to submit it, and
