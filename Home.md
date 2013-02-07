@@ -8,6 +8,7 @@ You likely also want to look at the
 [home page](http://lenskit.grouplens.org), which houses release
 information and news.
 
+[paper]: http://dx.doi.org/10.1145/2043932.2043958
 [mailing list]: https://wwws.cs.umn.edu/mm-cs/listinfo/lenskit
 
 ## I want to use LensKit
@@ -18,7 +19,10 @@ recommender evaluation project.  Our
 [Getting Started guide](Manual/GettingStarted) has more informaiton on
 getting your first LensKit project up and running.
 
-You are probably also interested in the rest of our [manual](Manual).
+* [LensKit Manual](Manual)
+* [Research using LensKit](Research)
+
+If you use LensKit in published research, please cite our paper “[Rethinking the Recommender Research Ecosystem: Reproducibility, Openness, and LensKit](http://dx.doi.org/10.1145/2043932.2043958)”.
 
 ## I want to contribute to LensKit
 
