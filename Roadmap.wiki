@@ -2,6 +2,8 @@
 
 Second major release of LensKit. It includes a number of algorithm improvements, many enhancements to the evaluator, and more.  View the [[http://lenskit.grouplens.org/devel/release-notes.html|snapshot release notes]] for more details of what has been done.
 
+We are currently planning to release LensKit 1.1 in March.
+
 This release will feature a number of improvements, including:
 
 * (done) Enhanced Maven archetypes (including a “fancy” archetype for building more sophisticated evaluation projects)
