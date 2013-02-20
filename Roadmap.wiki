@@ -14,7 +14,7 @@ This release will feature a number of improvements, including:
 
 We are also working on a module to integrate GraphChi with LensKit, and plan to have its first release shortly after the LensKit 1.1 release.
 
-=== <<query milestone=1.1&status=open&status=new Remaining Issues>> ===
+=== <<query milestone=1.1&status=open&status=new Open Issues>> ===
 
 <<issues milestone=1.1&status=open&status=new>>
 
@@ -24,6 +24,6 @@ Future LensKit release. Highlights:
 
 * Improved configuration capabilities (load algorithm configuration files in deployed applications)
 
-=== <<query milestone=1.2&status=open&status=new Remaining Issues>> ===
+=== <<query milestone=1.2&status=open&status=new Open Issues>> ===
 
 <<issues milestone=1.2&status=open&status=new>>
