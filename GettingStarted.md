@@ -62,7 +62,7 @@ projects until 1.1 is released
 
 To get LensKit, install it from the Mercurial repository:
 
-```
+```shell
 $ hg clone http://bitbucket.org/grouplens/lenskit
 $ cd lenskit
 $ mvn -P '!integration-tests' install
