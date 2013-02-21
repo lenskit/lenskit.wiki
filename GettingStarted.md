@@ -52,19 +52,25 @@ project that uses the Maven `src` and `target` directory structures
 appropriately, and can scale to multiple evaluation and analysis
 scripts.
 
-<div style="padding: 0 1em;">
-**Note**: if you want to use a development version of LensKit, rather
-than a released version, you will need to clone the
-[Mercurial repository][repo] and
-run `mvn install` on that prior to creating your project. Any
-`-SNAPSHOT` version requires this.
-</div>
+### Installing LensKit
 
-<div style="padding: 0 1em;">
-**Note 2**: While LensKit 1.0.2 contains a simple archetype, it isn't
-particularly well-debugged. We recommend using the development
-versions of the archetypes until LensKit 1.1 is released.
-</div>
+While LensKit 1.0.2 has a version of the simple archetype, the
+archetypes have been greatly improved since then. We recommend using
+the current development version of LensKit for archetype-based
+projects until 1.1 is released
+([currently planned for March](Roadmap)).
+
+To get LensKit, install it from the Mercurial repository:
+
+```
+$ hg clone http://bitbucket.org/grouplens/lenskit
+$ cd lenskit
+$ mvn -P '!integration-tests' install
+```
+
+This will make the archetypes available in your local Maven repository
+(stored by default in your home directory), and the rest of this guide
+will work.
 
 ### From the command-line
 
@@ -75,22 +81,23 @@ To create the project from the command-line use:
       -DarchetypeArtifactId=lenskit-archetype-simple-analysis \
       -DarchetypeVersion=1.1-SNAPSHOT \
       -DinteractiveMode=no \
-      -DgroupId=org.your-org \
-      -DartifactId=your-directory-name \
+      -DgroupId=org.your.group \
+      -DartifactId=your-project-name \
       -Dversion=0.1
 
 The first three definitions are the specification of the archetype you
 wish to use to create the new project.  They should all be exactly as
-typed above, except possibly for archetypeArtificatId, which should be the simple or fancy archetype, as you prefer, and archetypeVersion, which should be the
-current version of the archetype.  (Hint: this is the same as your
-current LensKit version.)
+typed above, except possibly for `archetypeArtificatId`, which should
+be the simple or fancy archetype, as you prefer, and
+`archetypeVersion`, which should be the current version of the
+archetype.  (Hint: this is the same as your current LensKit version.)
 
 The last three definitions are the specification of the new project
 you are creating.  In general they can be anything you want.
 
 For cut-and-paste convenience, here's an unformatted version of the same command-line:
 
-    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.1-SNAPSHOT -DinteractiveMode=no -DgroupId=org.your-org -DartifactId=your-directory-name -Dversion=0.1
+    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.1-SNAPSHOT -DinteractiveMode=no -DgroupId=org.your.group -DartifactId=your-project-name -Dversion=0.1
 
 Maven will run for a while, after which `your-directory-name` will
 exist, populated with your new project!
