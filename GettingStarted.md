@@ -62,11 +62,9 @@ projects until 1.1 is released
 
 To get LensKit, install it from the Mercurial repository:
 
-```shell
-$ hg clone http://bitbucket.org/grouplens/lenskit
-$ cd lenskit
-$ mvn -P '!integration-tests' install
-```
+    $ hg clone http://bitbucket.org/grouplens/lenskit
+    $ cd lenskit
+    $ mvn -P '!integration-tests' install
 
 This will make the archetypes available in your local Maven repository
 (stored by default in your home directory), and the rest of this guide
