@@ -113,7 +113,7 @@ your project.
 
 Your newly-created project uses the LensKit Maven plugin to manage and
 run the evaluation.  This plugin provides a Maven *lifecycle* for
-evaluating recommenders, consisting of the following *phases*(WARMING:Same to the lifecycle of Maven, running later phase triggers all previous phases. So the evaluation output will be overwritten by `lenskit-analyze`):
+evaluating recommenders, consisting of the following *phases*:(WARMING: Same to the lifecycle of Maven, running later phase triggers all previous phases. So the evaluation output will be overwritten by `lenskit-analyze`)
 
 - `lenskit-pre-eval`: Any setup that needs to be run before the
   evaluation goes here.  In the archetype-generated projects, this
