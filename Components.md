@@ -17,14 +17,10 @@ Certain components, defined in the `lenskit-api` module, are commonly provided b
 [GlobalRatingPredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/GlobalRatingPredictor.html
 [GlobalItemRecommender]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/GlobalItemRecommender.html
 
-  `ItemScorer`::
-    An [ItemScorer][] computes user-specific scores for items. These scores represent some concept of relevance or usefulness of the item to the user, with higher scores being more relevant.  The interface itself makes no particular guarantees about the range or interpretation of the scores; the specific implementation that is configured may provide additional guarantees.
-  `RatingPredictor`::
-    A [RatingPredictor][] is an `ItemScorer` whose scores are predicted preferences, in the same scale as the ratings the system collects from users.  This interface extends `ItemScorer` but adds no additional methods; its presence just indicates additional guarantees about the meaning of the results of the item scorer `score` methods.
-  `ItemRecommender`::
-    An [ItemRecommender][] recommends items for a user.
-  `GlobalItemScorer`::
-    The [GlobalItemScorer][] interface is like `ItemScorer`, except it scores items with respect to an item (or set of items) but ''not'' with respect to a user. It, along with related interfaces [GlobalRatingPredictor][] and [GlobalItemRecommender][] are useful for producing global statistic scores for new users, or for doing “people who bought the items in your shopping cart also bought X, Y, or Z” recommendations.
+- An [ItemScorer][] computes user-specific scores for items. These scores represent some concept of relevance or usefulness of the item to the user, with higher scores being more relevant.  The interface itself makes no particular guarantees about the range or interpretation of the scores; the specific implementation that is configured may provide additional guarantees.
+- A [RatingPredictor][] is an `ItemScorer` whose scores are predicted preferences, in the same scale as the ratings the system collects from users.  This interface extends `ItemScorer` but adds no additional methods; its presence just indicates additional guarantees about the meaning of the results of the item scorer `score` methods.
+- An [ItemRecommender][] recommends items for a user.
+- The [GlobalItemScorer][] interface is like `ItemScorer`, except it scores items with respect to an item (or set of items) but ''not'' with respect to a user. It, along with related interfaces [GlobalRatingPredictor][] and [GlobalItemRecommender][] are useful for producing global statistic scores for new users, or for doing “people who bought the items in your shopping cart also bought X, Y, or Z” recommendations.
 
 ## Internal Components
 
