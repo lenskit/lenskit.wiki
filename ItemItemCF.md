@@ -1,6 +1,8 @@
 ## Item-Item Collaborative Filtering
 
-LensKit provides flexible, performant implementation of item-item collaborative filtering as part of the `lenskit-knn` module, in the [[http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/package-summary.html|org.grouplens.lenskit.knn.item]] package.
+[org.grouplens.lenskit.knn.item]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/package-summary.html
+
+LensKit provides flexible, performant implementation of item-item collaborative filtering as part of the `lenskit-knn` module, in the [org.grouplens.lenskit.knn.item][] package.
 
 ## Quick Start
 
