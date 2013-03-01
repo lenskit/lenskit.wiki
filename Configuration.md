@@ -1,4 +1,4 @@
-## Configuring LensKit ##
+## Configuring LensKit
 
 [LenskitRecommenderEngineFactory]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/core/LenskitRecommenderEngineFactory.html
 
