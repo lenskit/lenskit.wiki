@@ -29,3 +29,11 @@ Future LensKit release. Highlights:
 === <<query milestone=1.2&status=open&status=new Open Issues>> ===
 
 <<issues milestone=1.2&status=open&status=new>>
+
+----
+
+== Release 2.0 ==
+
+LensKit 2.0 is a future release, with no current planned release date, where we will allow ourselves to break API compatibility in [[publicly compatible|http://lenskit.grouplens.org/versioning.html]] classes.
+
+* <<query milestone=2.0 Tickets>> — milestone 2.0 is used to track tickets that propose API-incompatible changes.
