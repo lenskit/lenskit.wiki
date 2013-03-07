@@ -26,30 +26,28 @@ If you use LensKit in published research, please cite our paper “[Rethinking t
 
 ## I want to contribute to LensKit
 
-We love to receive contributions to LensKit.  Our preferred way to
-receive code contributions is via BitBucket pull requests.
+We love to receive contributions to LensKit.  There are many ways you can help:
+
+- Write documentation in the wiki (here)
+- Fix [bugs](../issues)
+- Write and clean up API documentation
+- Implement new algorithms, either in the LensKit source tree or as external add-ons (which we highly encourage)
 
 If you've got an itch to scratch with LensKit, scratch it and send a
 pull request.  We also encourage you to discuss your ideas on the
 mailing list.
 
+We also have a variety of documents that are useful for contributors:
+
 [README]: https://bitbucket.org/grouplens/lenskit/overview
 
-- Our [README][] describes how to get the LensKit source code and get
-it set up in Eclipse.  You probably want to first fork LensKit under
-your BitBucket account so that you have somewhere to push your changes
-for review and merging.
-- Read our [code guidelines](CodeGuidelines).
-- If you are working on a major new feature, we encourage you to
-  discuss on the [mailing list][].
-- When your change is ready, submit a pull request.
+- The [README][] describes how to get the LensKit source code what is needed to start working with it.
+- [Code guidelines](CodeGuidelines), describing the coding style we use.
 - [Key Patterns](KeyPatterns) we use in the LensKit code base
   (includes some naming convention notes).
-- The [Roadmap](Roadmap) is where we plan LensKit releases.
+- [Roadmap](Roadmap) for planning LensKit releases.
 
-When submitting a pull request via BitBucket, you warrant that you
-either own the code or have appropriate authority to submit it, and
-license your changes under LensKit's copyright license (LGPLv2.1+).
+If you want to make a code contribution, fork the main LensKit repository and submit a pull request.  When submitting a pull request via BitBucket, you warrant that you either own the code or have appropriate authority to submit it, and license your changes under LensKit's copyright license (LGPLv2.1+).
 
 ### Other Resources
 
