@@ -35,7 +35,7 @@ We love to receive contributions to LensKit.  There are many ways you can help:
 
 If you've got an itch to scratch with LensKit, scratch it and send a
 pull request.  We also encourage you to discuss your ideas on the
-mailing list.
+[mailing list][].
 
 We also have a variety of documents that are useful for contributors:
 
