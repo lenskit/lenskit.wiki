@@ -1,0 +1,83 @@
+## Using Eclipse
+
+If you want to use LensKit from an Eclipse project, it's pretty easy
+if your project uses Maven: just add LensKit as a dependency.  You can
+do this in the POM editor (edit your project's `pom.xml` file), and
+add `lenskit-core` and whatever algorithm modules you need
+(e.g. `lenskit-knn`) as dependencies.  It's similarly easy if you use
+Gradle, Ant + Ivy, buildr, or some other Maven-compatible build tool,
+though you may need to edit your build file manually.
+
+[dl]: http://lenskit.grouplens.org/download.html
+
+If your project does not use Maven, you can download the
+[binary distribution][dl] and add the `.jar` files it contains to your
+project.
+
+## Developing LensKit in Eclipse
+
+You can, of course, use Eclipse to develop LensKit itself.  It's
+unfortunately a bit complicated to set up, though we are working on
+trying to simplify that.
+
+### Requirements
+
+Working with the LensKit code in Eclipse requires the following
+plugins:
+
+- MercurialEclipse, installable from the Eclipse marketplace
+- M2e (the Maven plugin, included by default in recent
+  Java-oriented Eclipse downloads)
+- Groovy-Eclipse, also available from the marketplace
+- Groovy-Eclipse M2E Integration.  After installing Groovy-Eclipse
+  from the Marketplace, this can be installed from the traditional
+  software installer.  Choose ‘Install New Software...’ from the
+  ‘Help’ menu, select the GRECLIPSE site from the Software Sites
+  drop-down, and install the ‘Groovy-Eclipse M2E Integration’.  For
+  some reason, this is not auto-detected by Eclipse.
+  
+We recommend using Eclipse Juno or later, as it includes M2e.  You
+should be able to make earlier versions of Eclipse work, however, if
+you manually install M2e.
+
+### Importing the Source Code
+
+There are several steps to importing the LensKit source code into
+Eclipse:
+
+1. Check out the LensKit source tree by selecting ‘File’ / ‘Import’
+and choosing ‘Clone exisitng repository’ (from the Mercurial
+category).  In the following dialog, enter the repository URL (the
+master tree is at <http://bitbucket.org/grouplens/lenskit>).
+2. Right-click the newly-imported ‘lenskit’ project and select
+‘Configure’ / ‘Convert to Maven project’.
+3. Right-click the ‘lenskit’ project again, choose ‘Import’, and
+select ‘Existing Maven Projects’ (from the Maven category).  It should
+auto-select the `pom.xml` files for all LensKit submodules; import
+them, and each of the LensKit modules should show up in the project
+explorer.
+
+You may want to use a working set to group the LensKit projects
+together.
+
+If additional submodules are added when you update your copy of the
+source, you can add them by repeating step (3); when you re-import
+existing Maven modules from the LensKit project, it will autoselect
+any projects that are in the directory tree but are not yet imported.
+
+After completing these steps, you should be ready to begin working on
+the LensKit code in Eclipse.
+
+### Setting Up Tests
+
+[ML-100K]: http://www.grouplens.org/node/73
+
+The tests in `lenskit-integration-tests` depend on the [ML-100K][]
+data set.  If you run the tests from Maven and have the
+`grouplens.mldata.acknowledge` property set to `yes`, Maven will
+auto-download the data set.  However, if you want to run the tests
+from within Eclipse, you will need to set the
+`lenskit.ml100k.directory` Java property in your test runner
+configuration to a directory where you have unpacked the ML-100K data
+set.  This can be done with `-Dlenskit.ml100k.directory=/path/to/data`
+in the ‘VM Arguments’ setting.
