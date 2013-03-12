@@ -77,7 +77,7 @@ data set.  If you run the tests from Maven and have the
 `grouplens.mldata.acknowledge` property set to `yes`, Maven will
 auto-download the data set.  However, if you want to run the tests
 from within Eclipse, you will need to set the
-`lenskit.ml100k.directory` Java property in your test runner
+`data.movielens.100k` Java property in your test runner
 configuration to a directory where you have unpacked the ML-100K data
-set.  This can be done with `-Dlenskit.ml100k.directory=/path/to/data`
+set.  This can be done with `-Ddata.movielens.100k=/path/to/data`
 in the ‘VM Arguments’ setting.
