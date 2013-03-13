@@ -118,7 +118,7 @@ don't work with the embedded Maven included with Eclipse.  Register
 your Maven installation (you may need to [download Maven][]) under
 ‘Maven / Installations’ in the Eclipse settings manager.
 
-[download Maven]: http://maven.apache.org/download.html
+[download Maven]: http://maven.apache.org/download.cgi
 
 Second, it must be run with a real JDK, not just a JRE.  On Linux or
 Mac, you likely already have one configured (hopefully).  On Windows,
