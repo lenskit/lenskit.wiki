@@ -95,7 +95,10 @@ The basic integration tests should run under Eclipse, so long as you
 have set the `grouplens.mldata.acknowledge` property as described in
 [ML100K](ML100K).  If you want to run the archetype tests, however
 (active when the `test-archetypes` profile is activated), you will
-need to configure Eclipse to use a non-embedded Maven.
+need to configure Eclipse to use a non-embedded Maven.  You can
+register an external Maven installation in ‘Maven / Installations’ in
+the Eclipse settings dialog, and then choose this installation in your
+Maven run configurations.
 
 ### Various Notes
 
