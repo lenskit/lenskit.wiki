@@ -81,3 +81,35 @@ from within Eclipse, you will need to set the
 configuration to a directory where you have unpacked the ML-100K data
 set.  This can be done with `-Ddata.movielens.100k=/path/to/data`
 in the ‘VM Arguments’ setting.
+
+### Coding Style
+
+The `etc/eclipse-codestyle.xml` file contains an Eclipse code style
+that will configure most of the LensKit style guidelines.  See the
+[Code Guidelines](CodeGuidelines) for more details on our coding
+style.
+
+### Running Integration Tests
+
+The basic integration tests should run under Eclipse, so long as you
+have set the `grouplens.mldata.acknowledge` property as described in
+[ML100K](ML100K).  If you want to run the archetype tests, however
+(active when the `test-archetypes` profile is activated), you will
+need to configure Eclipse to use a non-embedded Maven.
+
+### Various Notes
+
+When you run Maven builds under Eclipse, you will likely see this
+error:
+
+    SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+    SLF4J: Defaulting to no-operation (NOP) logger implementation
+    SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+
+This doesn't seem to cause any problems and can be ignored.
+
+Eclipse and IntelliJ disagree about some uses of @SuppressWarnings.  You can
+ask Eclipse not to nag you about uses of @SuppressWarnings that it considers
+unnecessary by [following these directions][SuppressWarnings].
+
+[SuppressWarnings]: http://stackoverflow.com/questions/9531467/unnecessary-suppresswarningsunused
