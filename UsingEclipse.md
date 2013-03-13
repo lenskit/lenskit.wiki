@@ -89,17 +89,6 @@ that will configure most of the LensKit style guidelines.  See the
 [Code Guidelines](CodeGuidelines) for more details on our coding
 style.
 
-### Running Integration Tests
-
-The basic integration tests should run under Eclipse, so long as you
-have set the `grouplens.mldata.acknowledge` property as described in
-[ML100K](ML100K).  If you want to run the archetype tests, however
-(active when the `test-archetypes` profile is activated), you will
-need to configure Eclipse to use a non-embedded Maven.  You can
-register an external Maven installation in ‘Maven / Installations’ in
-the Eclipse settings dialog, and then choose this installation in your
-Maven run configurations.
-
 ### Various Notes
 
 When you run Maven builds under Eclipse, you will likely see this
@@ -116,3 +105,24 @@ ask Eclipse not to nag you about uses of @SuppressWarnings that it considers
 unnecessary by [following these directions][SuppressWarnings].
 
 [SuppressWarnings]: http://stackoverflow.com/questions/9531467/unnecessary-suppresswarningsunused
+
+### Configuring Java and Maven
+
+Most LensKit development will work fine without any additional Eclipse
+configuration.  If you want to be able to run the full integration
+test suite, including the archetype tests (disabled by default), some
+additional configuration is required.
+
+First, the integration tests must be run with an external Maven; they
+don't work with the embedded Maven included with Eclipse.  Register
+your Maven installation (you may need to [download Maven][]) under
+‘Maven / Installations’ in the Eclipse settings manager.
+
+[download Maven]: http://maven.apache.org/download.html
+
+Second, it must be run with a real JDK, not just a JRE.  On Linux or
+Mac, you likely already have one configured (hopefully).  On Windows,
+even if you have a JDK installed, Eclipse runs with the JRE.  You need
+to add your JDK to Eclipse's list of installed JREs (add the JDK root
+directory, e.g. `C:\Program Files\Java\jdk1.7.0_17`).  Then run the
+Maven build for the integration tests with this JRE and your external Maven.
