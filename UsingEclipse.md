@@ -59,10 +59,10 @@ explorer.
 You may want to use a working set to group the LensKit projects
 together.
 
-If additional submodules are added when you update your copy of the
+(Later, if additional submodules are added when you update your copy of the
 source, you can add them by repeating step (3); when you re-import
 existing Maven modules from the LensKit project, it will autoselect
-any projects that are in the directory tree but are not yet imported.
+any projects that are in the directory tree but are not yet imported.)
 
 After completing these steps, you should be ready to begin working on
 the LensKit code in Eclipse.
@@ -72,14 +72,18 @@ the LensKit code in Eclipse.
 [ML-100K]: http://www.grouplens.org/node/73
 
 The tests in `lenskit-integration-tests` depend on the [ML-100K][]
-data set.  If you run the tests from Maven and have the
-`grouplens.mldata.acknowledge` property set to `yes`, Maven will
-auto-download the data set.  However, if you want to run the tests
-from within Eclipse, you will need to set the
-`lenskit.movielens.100k` Java property in your test runner
-configuration to a directory where you have unpacked the ML-100K data
-set.  This can be done with `-Dlenskit.movielens.100k=/path/to/data`
-in the ‘VM Arguments’ setting.
+data set.  Running the tests from Eclipse requires downloading a copy of the 
+dataset, and setting two environment variables in the Eclipse run configuration.
+After that, you can run the integration tests any time you wish by using the built-in 
+Eclipse JUnit runner.
+
+To set the environment variables right click on lenskit-integration-tests, and choose 'Run As ...' / 'Run Configurations ...'.  Create a new JUnit run configuration.  Move to the Arguments tab.  Under VM arguments add:
+
+`-Dlenskit.movielens.100k=ml-100k -Dlenskit.temp.dir=temp`
+
+Download the [ML-100K][] dataset and unzip it into your workspace into a directory under `lenskit-integration-tests` called ml-100k.  (You can actually put it anywhere you wish as long as the VM argument points to the correct directory.  Similarly, you can put the temp directory anywhere you wish.)
+
+Now you can run the tests by just running JUnit tests for the lenskit-integration-tests project.
 
 ### Coding Style
 
