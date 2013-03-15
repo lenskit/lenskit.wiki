@@ -51,9 +51,8 @@ category).  In the following dialog, enter the repository URL (the
 master tree is at <http://bitbucket.org/grouplens/lenskit>).
 2. Right-click the newly-imported ‘lenskit’ project and select
 ‘Configure’ / ‘Convert to Maven project’.
-3. Right-click the ‘lenskit’ project again, choose ‘Import’, and
-select ‘Existing Maven Projects’ (from the Maven category).  It should
-auto-select the `pom.xml` files for all LensKit submodules; import
+3. Right-click the ‘lenskit’ project again, choose ‘Import’ / 'Maven' / ‘Existing Maven Projects’.  
+It should auto-select the `pom.xml` files for all LensKit submodules; import
 them, and each of the LensKit modules should show up in the project
 explorer.
 
