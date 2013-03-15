@@ -25,10 +25,10 @@ trying to simplify that.
 Working with the LensKit code in Eclipse requires the following
 plugins:
 
-- MercurialEclipse, installable from the Eclipse marketplace
+- MercurialEclipse, installable from the Eclipse marketplace (Help / Eclipse Marketplace)
 - M2e (the Maven plugin, included by default in recent
   Java-oriented Eclipse downloads)
-- Groovy-Eclipse, also available from the marketplace
+- Groovy-Eclipse, also available from the marketplace.  Hint: There are larger Groovy packages available in the marketplace, but the one called Groovy-Eclipse is sufficient for LensKit.
 - Groovy-Eclipse M2E Integration.  After installing Groovy-Eclipse
   from the Marketplace, this can be installed from the traditional
   software installer.  Choose ‘Install New Software...’ from the
