@@ -16,7 +16,7 @@ information and news.
 Great!  The easiest way to start using LensKit is with Maven, either
 adding it as a dependency to your project or creating a new
 recommender evaluation project.  Our
-[Getting Started guide](GettingStarted) has more informaiton on
+[Getting Started guide](GettingStarted) has more information on
 getting your first LensKit project up and running.
 
 * [LensKit Manual](Manual)
