@@ -73,17 +73,13 @@ the LensKit code in Eclipse.
 
 The tests in `lenskit-integration-tests` depend on the [ML-100K][]
 data set.  Running the tests from Eclipse requires downloading a copy of the 
-dataset, and setting two environment variables in the Eclipse run configuration.
+dataset, and either putting an unzipped copy of it in the `lenskit-integration-tests / data / ml-100k` folder (which you will have to create), or putting it somewhere else and setting an environment variable in the Eclipse run configuration to tell LensKit where you put it.
 After that, you can run the integration tests any time you wish by using the built-in 
 Eclipse JUnit runner.
 
-To set the environment variables right click on lenskit-integration-tests, and choose 'Run As ...' / 'Run Configurations ...'.  Create a new JUnit run configuration.  Move to the Arguments tab.  Under VM arguments add:
+If you want to put the ml-100k dataset somewhere else, you will need to set the environment variable.  To set the environment variable right click on lenskit-integration-tests, and choose 'Run As ...' / 'Run Configurations ...'.  Create a new JUnit run configuration.  Move to the Arguments tab.  Under VM arguments add:
 
-`-Dlenskit.movielens.100k=ml-100k -Dlenskit.temp.dir=temp`
-
-Download the [ML-100K][] dataset and unzip it into your workspace into a directory under `lenskit-integration-tests` called ml-100k.  (You can actually put it anywhere you wish as long as the VM argument points to the correct directory.  Similarly, you can put the temp directory anywhere you wish.)
-
-Now you can run the tests by just running JUnit tests for the lenskit-integration-tests project.
+`-Dlenskit.movielens.100k=ml-100k`
 
 ### Coding Style
 
