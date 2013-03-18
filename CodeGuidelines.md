@@ -79,9 +79,11 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 [equality]: http://www.artima.com/lejava/articles/equality.html
 [strategy]: http://en.wikipedia.org/wiki/Strategy_pattern
 
-*   When it makes sense, objects should be immutable.  Immutability keeps things easy.
+*   Whenever possible, objects should be immutable.  Immutability keeps things easy.
 *   Make `equals()` relationships, when defined, well-defined, even if that detracts from their practicality.  If you can't make a usable, well-defined `equals()` method, and need one, the design may need some rethinking.  See [How to Write an Equality Method in Java][equality] for information on some of the nuances of equality methods.  They're really hard to get right.
 *   Prefer composition over inheritance, and the [Strategy pattern][strategy] over protected method overrides.  This is not to say we never use inheritance, but if behavior needs to be configurable, it should be split into a separate strategy interface/component if practical.
+
+In general, we try follow a lot of the advice in [Effective Java](http://www.goodreads.com/book/show/105099.Effective_Java_tm_Programming_Language_Guide), and are working on improving the LensKit APIs to better conform to these principles.
 
 ## Unit Tests
 
