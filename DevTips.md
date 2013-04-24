@@ -3,9 +3,8 @@
 This page is to collect various random tips, tricks, and bug fixes
 that we've figured out for our dev environment.
 
-### Maven
-
-Maven gets [its own page](MavenTips).
+- [Maven tips](MavenTips)
+- [Eclipse instructions](UsingEclipse)
 
 ### Mercurial
 
