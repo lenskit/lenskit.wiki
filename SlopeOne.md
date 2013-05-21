@@ -29,5 +29,8 @@ The backing [SlopeOneModel][] is produced by the [SlopeOneModelBuilder][] by def
 The [SlopeOneModel][] consists of two matrices, one to store deviation values and another to store corating counts for each item pair. The same model can be used for both the normal and weighted variants of the Slope One algorithm.
 
 ## Other Configuration Points
+
+[DeviationDamping]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/slopeone/DeviationDamping.html
+
 - `BaselinePredictor`: The baseline predictor is used as a fallback when a rating cannot be predicted using the Slope One algorithm. The default is to not use a baseline.
 - `@DeviationDamping`: The only configurable parameter for Slope One is [Deviation Damping][]. This is a constant value that is added to the number of coratings when calculating the deviation of an item pair. The default value for this parameter is 0.
