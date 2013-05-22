@@ -34,3 +34,8 @@ The [SlopeOneModel][] consists of two matrices, one to store deviation values an
 
 - `BaselinePredictor`: The baseline predictor is used as a fallback when a rating cannot be predicted using the Slope One algorithm. The default is to not use a baseline.
 - `@DeviationDamping`: The only configurable parameter for Slope One is [Deviation Damping][]. This is a constant value that is added to the number of coratings when calculating the deviation of an item pair. The default value for this parameter is 0.
+
+  
+## Diagram
+
+![Slope-One object diagram](slope-one.svg)
