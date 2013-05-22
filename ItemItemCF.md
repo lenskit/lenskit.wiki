@@ -77,3 +77,7 @@ When using the default item similarity function, which delegates to a vector sim
 ### More sophisticated configuration
 
 These are just the basic configuration points. Many components can be replaced (explore the JavaDoc and sources to see what all classes are in play), which may result in many more configuration possibilities. In our [RecSys 2012 paper](http://bitbucket.org/grouplens/lenskit-recsys2012), we replaced the entire `ItemItemModel`  with an alternate implementation based a Lucene index of movie tags, allowing us to re-use the `ItemItemRatingPredictor` to do tag-based recommendation.
+
+### Diagram
+
+![Item-Item Configuration](item-item.svg)
