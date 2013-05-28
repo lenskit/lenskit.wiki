@@ -22,7 +22,7 @@ Certain components, defined in the `lenskit-api` module, are commonly provided b
 [BaselinePredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/baseline/BaselinePredictor.html
 
 - An [ItemScorer][] computes user-specific scores for items. These scores represent some concept of relevance or usefulness of the item to the user, with higher scores being more relevant.  The interface itself makes no particular guarantees about the range or interpretation of the scores, other than that higher scores are in some sense better; the specific implementation that is configured may provide additional guarantees.
-- A [RatingPredictor][] predicts preferences, in the same scale as the ratings the system collects from users.  This interface is similar to  `ItemScorer`; it currently extends `ItemScorer`, but this relationship is deprecated and will be removed in LensKit 2.0.  The default implementation, [SimpleRatingPredictor][], wraps the item scorer and clamps its scores to the rating range (if one is specified; if no [PreferenceDomain][] is configured, the scores are used unclamped).  The default rating predictor also supplies predictions from a [baseline predictor](#markdown-header-baselines), if one is configured, for items for which the item scorer cannot compute a score.
+- A [RatingPredictor][] predicts preferences, in the same scale as the ratings the system collects from users.  This interface is similar to  `ItemScorer`; it currently extends `ItemScorer`, but this relationship is deprecated and will be removed in LensKit 2.0.  The default implementation, [SimpleRatingPredictor][], wraps the item scorer and clamps its scores to the rating range (if one is specified; if no [PreferenceDomain][] is configured, the scores are used unclamped).  The default rating predictor also supplies predictions from a [baseline predictor](#markdown-header-baseline-predictors), if one is configured, for items for which the item scorer cannot compute a score.
 - An [ItemRecommender][] recommends items for a user.  The default implementation, [TopNItemRecommender], returns the top *N* items as scored by the item scorer.
 - The [GlobalItemScorer][] interface is like `ItemScorer`, except it scores items with respect to an item (or set of items) but ''not'' with respect to a user.  It, along with related interfaces [GlobalRatingPredictor][] and [GlobalItemRecommender][], is useful for producing global statistic scores for new users, or for doing “people who bought the items in your shopping cart also bought X, Y, or Z” recommendations.
 
@@ -34,7 +34,7 @@ Certain components, defined in the `lenskit-api` module, are commonly provided b
 
 In addition to the public components, LensKit also provides many other components that are used in the LensKit implementations of the public components. These components can be accessed with the `get` method on [LenskitRecommender][].
 
-### Baselines
+### Baseline Predictors
 
 [BaselinePredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/baseline/BaselinePredictor.html
 
