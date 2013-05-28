@@ -84,4 +84,4 @@ These are just the basic configuration points. Many components can be replaced (
 
 ## References
 
-<sc>Mukund Deshpande and George Karypis</sc>. 2004. Item-based top-N recommendation algorithms. *ACM Trans. Inf. Syst*. 22, 1 (January 2004), 143-177. http://doi.acm.org/10.1145/963770.963776
+<span style="font-variant: small-caps">Mukund Deshpande and George Karypis</span>. 2004. Item-based top-N recommendation algorithms. *ACM Trans. Inf. Syst*. 22, 1 (January 2004), 143-177. http://doi.acm.org/10.1145/963770.963776
