@@ -85,4 +85,4 @@ These are just the basic configuration points. Many components can be replaced (
 ## References
 
 1. Mukund Deshpande and George Karypis. 2004. [Item-based top-N recommendation algorithms](http://doi.acm.org/10.1145/963770.963776). *ACM Trans. Inf. Syst*. 22, 1 (January 2004), 143-177.
-2. Badrul Sarwar, George Karypis, Joseph Konstan, and John Riedl. 2001. [Item-based collaborative filtering recommendation algorithms](http://doi.acm.org/10.1145/371920.372071). In *ACM WWW '01*. ACM, New York, NY, USA, 285-295.
+2. Badrul Sarwar, George Karypis, Joseph Konstan, and John Riedl. 2001. [Item-based collaborative filtering recommendation algorithms](http://doi.acm.org/10.1145/371920.372071). In *Proc. ACM WWW '01*. ACM, New York, NY, USA, 285-295.
