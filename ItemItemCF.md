@@ -2,7 +2,7 @@
 
 [org.grouplens.lenskit.knn.item]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/package-summary.html
 
-LensKit provides flexible, performant implementation of item-item collaborative filtering as part of the `lenskit-knn` module, in the [org.grouplens.lenskit.knn.item][] package.
+LensKit provides flexible, performant implementation of item-item collaborative filtering [Sarwar et al. 2001; Deshpande and Karypis 2004] as part of the `lenskit-knn` module, in the [org.grouplens.lenskit.knn.item][] package.
 
 ## Quick Start
 
@@ -81,3 +81,7 @@ These are just the basic configuration points. Many components can be replaced (
 ### Diagram
 
 ![Item-Item Configuration](item-item.svg)
+
+## References
+
+<sc>Mukund Deshpande and George Karypis</sc>. 2004. Item-based top-N recommendation algorithms. *ACM Trans. Inf. Syst*. 22, 1 (January 2004), 143-177. http://doi.acm.org/10.1145/963770.963776
