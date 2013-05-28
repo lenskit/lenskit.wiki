@@ -9,18 +9,19 @@ LensKit provides flexible, performant implementation of item-item collaborative 
 The LensKit archetypes provide a basic item-item CF configuration that performs pretty well on the MovieLens data sets:
 
 ```groovy
-bind RatingPredictor to ItemItemRatingPredictor
+// configure the item scorer
+bind ItemScorer to ItemItemScorer
+// set up a baseline predictor
 bind BaselinePredictor to ItemUserMeanPredictor
+// use the baseline for normalizing user ratings
 bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
-within (ItemSimilarity) {
-    set Damping to 100.0d
-}
-set NeighborhoodSize to 30
+// the default neighborhood size is 20, so the next line isn't technically needed
+set NeighborhoodSize to 20
 ```
 
 ## Configuration points
 
-LensKit's item-item filter is highly configurable, allowing it to be adapted to many different proposed variations and have components swapped out for new experiments.
+LensKit's item-item implementation is highly configurable.  It can be adapted to many different proposed variations and have components swapped out for new experiments.
 
 Alternative component implementations can add additional configuration points, but this section documents many of the common ones.  Parameters are denoted `@Param`, and component types are listed alone as `ComponentType`.
 
@@ -29,7 +30,7 @@ Alternative component implementations can add additional configuration points, b
 [ItemItemScorer]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/ItemItemScorer.html
 [ItemItemRatingPredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/ItemItemRatingPredictor.html
 
-The [ItemItemScorer][] class and its subclass [ItemItemRatingPredictor][] are the main drivers for the item-item implementation and its configuration.  Configuring one of them as your item scorer is the primary way to configure that item-item CF is to be used.  They have some parameters and dependencies:
+The [ItemItemScorer][] class is the main driver for the item-item implementation and its configuration.  Configuring it as your item scorer is the primary way to configure that item-item CF is to be used.  It has a couple direct parameters and dependencies that can be configured:
 
 [NeighborhoodSize]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/params/NeighborhoodSize.html
 [DefaultItemScoreAlgorithm]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/DefaultItemScoreAlgorithm.html
@@ -38,14 +39,13 @@ The [ItemItemScorer][] class and its subclass [ItemItemRatingPredictor][] are th
 [EventCountUserHistorySummarizer]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/data/history/EventCountUserHistorySummarizer.html
 
 - `@NeighborhoodSize`: [NeighborhoodSize][] sets how many neighbors to use for each prediction.  This is actually declared as a dependency of [DefaultItemScoreAlgorithm][], but most of the time that implementation detail doesn't matter.
-- `BaselinePredictor`: The baseline predictor is used as a fallback when a rating cannot be predicted using the item-item collaborative filter.  Only `ItemItemRatingPredictor` uses this; `ItemItemScorer` has no such dependency.  The default is to not use a baseline.
 - `UserHistorySummarizer`: The summarizer (see [UserHistorySummarizer][]) is used to extract score vectors from user histories.  When using the rating predictor, these vectors should be rating vectors.  The default summarizer uses all the user's [Rating][] events to construct a rating vector.  Bind this to [EventCountUserHistorySummarizer][] to use event (e.g. purchase) counts in an implicit feedback context.
 
 ### Model Builder
 
-[ItemItemModelProvider]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/model/ItemItemModelProvider.html
+[ItemItemModelBuilder]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/model/ItemItemModelBuilder.html
 
-The item-item CF model (similarity matrix) is built by [ItemItemModelProvider][].  This is, of course, also configurable.
+The item-item CF model (similarity matrix) is built by [ItemItemModelBuilder][].  This is, of course, also configurable.
 
 [ItemSimilarity]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/ItemSimilarity.html
 [ItemVectorSimilarity]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/ItemVectorSimilarity.html
@@ -58,10 +58,11 @@ The item-item CF model (similarity matrix) is built by [ItemItemModelProvider][]
 [IdentityVectorNormalizer]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/transform/normalize/IdentityVectorNormalizer.html
 
 - `ItemSimilarity`: The [ItemSimilarity][] component specifies the similarity function used to compare items.  The default implementation is [ItemVectorSimilarity][], which uses a general [VectorSimilarity][] to compare the item's score (rating) vectors.  The default `VectorSimilarity`, in turn, is cosine similarity.
-
-- `SimilarityMatrixAccumulatorFactory`: Controls how similarity matrices are accumulated. The default is [SimpleSimilarityMatrixAccumulatorFactory][], which accumulates and truncates similarity matrices on-the-fly, providing low memory usage but not allowing similarity matrix rows to be normalized.
 - `Threshold`: A [Threshold][] that determines what item similarities are to be kept. By default, all positive similarities are considered for the model.
 - `@ModelSize`: The maximum number of neighbors to retain in the model for each item.  If 0 (the default as of LensKit 1.1), then all neighbors that pass the threshold are kept.
+
+Indirectly, it also makes use of the following configuration points:
+
 - `UserVectorNormalizer`: A normalization applied to user rating vectors before item similarities are computed. Interesting implementations of this class include [BaselineSubtractingUserVectorNormalizer][], which subtracts the baseline prediction from each rating value, and [DefaultUserVectorNormalizer][] (the default) with its `VectorNormalizer` bound to [MeanVarianceNormalizer][] or [IdentityVectorNormalizer][] (the default).
 - `UserHistorySummarizer`: The summarizer for building user vectors for item similarity computation. By default, extracts rating vectors. If you don't do anything special using context-dependent bindings, the same user history summarizer will be used for both the model build and item scoring phases.
 
@@ -69,10 +70,10 @@ The item-item CF model (similarity matrix) is built by [ItemItemModelProvider][]
 
 When using the default item similarity function, which delegates to a vector similarity, there are a couple of interesting parameters to configure on it:
 
-[Damping]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/params/Damping.html
+[SimilarityDamping]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/vectors/similarity/SimilarityDamping.html
 
 - `VectorSimilarity`: The vector similarity function, such as cosine or Pearson, to compare item vectors. This is used to allow both item and user similarities to reuse the same general vector similarity functions.
-- `@Damping`: Many similarity functions take a [Damping][] parameter, which shrinks the similarity towards 0 when comparing vectors with few users in common.
+- `@SimilarityDamping`: Many similarity functions take a [SimilarityDamping][] parameter, which shrinks the similarity towards 0 when comparing vectors with few users in common.
 
 ### More sophisticated configuration
 
