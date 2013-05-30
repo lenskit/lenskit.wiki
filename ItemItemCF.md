@@ -81,6 +81,8 @@ These are just the basic configuration points. Many components can be replaced (
 
 ### Diagram
 
+This diagram shows the objects involved in a standard item-item configuration.  Right-click it and view the image for a better view.
+
 ![Item-Item Configuration](item-item.svg)
 
 ## References
