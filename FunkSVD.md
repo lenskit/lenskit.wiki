@@ -68,4 +68,10 @@ within (RuntimeUpdate, FunkSVDUpdateRule) {
     bind StoppingCondition to ThresholdStoppingCondition
 }
 ```
+
+## Diagram
+
+The FunkSVD algorithm is shown below:
+
+![FunkSVD Components](funk-svd.svg)
     
