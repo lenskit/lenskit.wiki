@@ -19,4 +19,4 @@
 		(looking-at "\\[.*\\]:"))
 	(insert "\n"))
       (insert (format "[%s]: %s\n" name url)))
-    (insert (format "[`%s`][]" name))))
+    (insert (format "[%s][]" name))))
