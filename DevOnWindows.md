@@ -1,3 +1,5 @@
+## Developing on Windows
+
 Getting Windows set up to do LensKit development requires a few things:
 
 - A JDK (a real JDK, not just a JRE); you can download this from [Oracle](http://java.oracle.com).
