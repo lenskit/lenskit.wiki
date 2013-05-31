@@ -5,6 +5,7 @@ that we've figured out for our dev environment.
 
 - [Maven tips](MavenTips)
 - [Eclipse instructions](UsingEclipse)
+- [Developing on Windows](DevOnWindows)
 
 ### Mercurial
 
