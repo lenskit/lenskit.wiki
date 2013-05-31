@@ -2,7 +2,7 @@
 
 [org.grouplens.lenskit.slopeone]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/slopeone/package-summary.html
 
-LensKit provides an implementation of the Slope One rating prediction algorithm as part of the `lenskit-slopeone` module, in the [org.grouplens.lenskit.slopeone][] package.
+LensKit provides an implementation of the [Slope One](http://arxiv.org/abs/cs/0702144) rating prediction algorithm as part of the `lenskit-slopeone` module, in the [org.grouplens.lenskit.slopeone][] package.
 
 ## Quick Start
 
