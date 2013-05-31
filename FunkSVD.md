@@ -14,6 +14,7 @@ Configuring [FunkSVDItemScorer][] as your [ItemScorer][] implementation is the m
 
 ```groovy
 bind ItemScorer to FunkSVDItemScorer
+bind BaselinePredictor to ItemUserMeanPredictor
 set FeatureCount to 25
 set IterationCount to 125
 ```
