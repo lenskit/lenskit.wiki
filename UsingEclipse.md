@@ -14,6 +14,8 @@ If your project does not use Maven, you can download the
 [binary distribution][dl] and add the `.jar` files it contains to your
 project.
 
+If you are working on Windows, you should probably consult [Developing on Windows](DevOnWindows) in addition to this document.
+
 ## Developing LensKit in Eclipse
 
 You can, of course, use Eclipse to develop LensKit itself.  It's
