@@ -37,3 +37,8 @@ You can, of course, set other properties as well, such as [`grouplens.mldata.ack
 ### R and Environment
 
 On Windows 7 (and possibly other versions), if you do not have a `HOME` environment variable set, R and Java will pick different defaults.  This is a problem for the integration tests, because Java will set a `HOME` that R will then pick up.  So if you launch the R GUI and install `ggplot2`, it may be installed in a location that R will not look in when it is run via Maven.  One solution to this seems to be explicitly setting the `HOME` variable in your user environment variables.
+
+Once this is done, you can install `ggplot2`: launch the R GUI and run the command
+
+    install.packages("ggplot2")
+
