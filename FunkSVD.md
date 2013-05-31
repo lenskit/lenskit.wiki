@@ -52,3 +52,20 @@ Here are some of the additional configuration points (‘@’ indicates a parame
 - [@UseTrailingEstimate][] – a boolean flag controlling whether trailing estimates are used when computing a feature.  If `true` (the default), then when training one feature, the initial feature value will be used for all features that have not yet been trained.  If `false`, then those values will be considered to be 0 and ignored.
 - [ClampingFunction][] — a function that will be applied to the prediction after each feature is added.  By default, this is the [identity function][IdentityClampingFunction]; you can also use [RatingRangeClampingFunction][].
 - [StoppingCondition][] — the condition used to stop the training loop for each feature.  The default stopping condition is [IterationCountStoppingCondition][], which stops after a fixed number of epochs (controlled by [@IterationCount][]).  There are other stopping conditions in [org.grouplens.lenskit.iterative][].
+
+### Runtime Training
+
+By default, all user-feature values are computed when the model is built and these pre-computed user profiles are used to generate scores.  The item scorer does, however, support updating (or computing fresh) the user's feature scores based on their most current profile.  To enable this, bind the `@RuntimeUpdate`-qualified update rule:
+
+```groovy
+bind (RuntimeUpdate, FunkSVDUpateRule) to FunkSVDUpdateRule
+```
+
+You can also use context-sensitive bindings to customize runtime (score-time, as opposed to model-time) updating:
+
+```groovy
+within (RuntimeUpdate, FunkSVDUpdateRule) {
+    bind StoppingCondition to ThresholdStoppingCondition
+}
+```
+    
