@@ -27,3 +27,28 @@ As with all LensKit algorithms, the FunkSVD implementation is highly configurabl
 [FunkSVDModel]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/FunkSVDModel.html
 [FunkSVDModelBuilder]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/FunkSVDModelBuilder.html
 The FunkSVD item scorer uses a [FunkSVDModel][], which in turn is built by [FunkSVDModelBuilder][].  The model builder JavaDoc is the starting point for discovering most of the configuration points for training the model.  Both the model and the scorer use a [FunkSVDUpdateRule][] to do training updates; this component cannot be directly replaced at present, but transitively depends on many of the other configuration variables that control FunkSVD.
+
+Here are some of the additional configuration points (‘@’ indicates a parameter to be set with `set` rather than `bind`):
+
+[BaselinePredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/baseline/BaselinePredictor.html
+[@FeatureCount]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/FeatureCount.html
+[@InitialFeatureValue]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/InitialFeatureValue.html
+[@UseTrailingEstimate]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/UseTrailingEstimate.html
+[@LearningRate]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/iterative/LearningRate.html
+[@RegularizationTerm]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/iterative/RegularizationTerm.html
+[ClampingFunction]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/transform/clamp/ClampingFunction.html
+[IdentityClampingFunction]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/transform/clamp/IdentityClampingFunction.html
+[RatingRangeClampingFunction]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/transform/clamp/RatingRangeClampingFunction.html
+[org.grouplens.lenskit.iterative]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/iterative/package-summary.html
+[StoppingCondition]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/iterative/StoppingCondition.html
+[IterationCountStoppingCondition]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/iterative/IterationCountStoppingCondition.html
+[@IterationCount]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/iterative/IterationCount.html
+
+- [BaselinePredictor][] — the FunkSVD algorithm learns to predict residuals from a baseline; the baseline predictor configures what that baseline is.  `ItemUserMeanPredictor` is a good choice, and corresponds to Funk's original design.
+- [@FeatureCount][] — the number of latent features to learn.
+- [@InitialFeatureValue][] — the initial value to use for every user-feature and item-feature value.  The default of 0.1 is probably suitable for most applications.
+- [@LearningRate][] — the gradient descent learning rate.
+- [@RegularizationTerm][] — the coefficient on the regularization term used to prefer small user-feature and item-feature values.
+- [@UseTrailingEstimate][] – a boolean flag controlling whether trailing estimates are used when computing a feature.  If `true` (the default), then when training one feature, the initial feature value will be used for all features that have not yet been trained.  If `false`, then those values will be considered to be 0 and ignored.
+- [ClampingFunction][] — a function that will be applied to the prediction after each feature is added.  By default, this is the [identity function][IdentityClampingFunction]; you can also use [RatingRangeClampingFunction][].
+- [StoppingCondition][] — the condition used to stop the training loop for each feature.  The default stopping condition is [IterationCountStoppingCondition][], which stops after a fixed number of epochs (controlled by [@IterationCount][]).  There are other stopping conditions in [org.grouplens.lenskit.iterative][].
