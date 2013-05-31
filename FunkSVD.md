@@ -73,5 +73,5 @@ within (RuntimeUpdate, FunkSVDUpdateRule) {
 
 The FunkSVD algorithm is shown below:
 
-![FunkSVD Components](funk-svd.svg)
+![FunkSVD Components](funksvd.svg)
     
