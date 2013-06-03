@@ -4,6 +4,10 @@ LensKit provides a flexible framework for conducting offline evaluations of reco
 
 Evaluation is configured via Groovy scripts. A simple configuration looks a lot like a sectioned key-value configuration file. For more sophisticated evaluation needs, the full power of Groovy is available.
 
+[Command]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/Command.html
+
+Unfortunately, this guide does not yet fully describe all the evaluator's capabilities.  The commands available are all subclasses of [Command][]; you can explore those for more commands and directives.
+
 ## Intro & Example
 
 To get started, here is an example configuration that evaluates item-item recommendation on the MovieLens 1M data set:
