@@ -12,6 +12,6 @@ Future LensKit release. Highlights:
 
 == Release 2.0 ==
 
-LensKit 2.0 is a future release, with no current planned release date, where we will allow ourselves to break API compatibility in [[publicly compatible|http://lenskit.grouplens.org/versioning.html]] classes.
+LensKit 2.0 is a future release, planned for late summer 2013, where we will allow ourselves to break API compatibility in [[publicly compatible|http://lenskit.grouplens.org/versioning.html]] classes.
 
 * <<query milestone=2.0 Tickets>> — milestone 2.0 is used to track tickets that propose API-incompatible changes.
