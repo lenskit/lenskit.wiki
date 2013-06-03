@@ -60,11 +60,10 @@ used. Formerly, these types of configurations were expressed with role
 annotations; we are moving to heavier use of contexts because they
 provide a cleaner, more easily discoverable solution in most cases.
 
-To bind in a context, use the `in` (or, for Groovy compatibility,
-`within`) method:
+To bind in a context, use the `within` method:
 
 ```java
-factory.in(SimpleNeighborhoodFinder.class)
+factory.within(SimpleNeighborhoodFinder.class)
        .bind(UserVectorNormalizer.class)
        .to(BaselineSubtractingNormalizer.class);
 ```
@@ -84,6 +83,8 @@ everywhere except in `SimpleNeighborhoodFinder` or one of its
 dependencies. You can have multiple context-based bindings, and you
 can also chain contexts in bindings. The closest, longest matching
 chain of contexts determines the actual binding to use.
+
+Grapht also provides an `at` method, in addition to `within`; if you use `at` instead of `within`, the resulting bindings are *anchored*.  Anchored bindings only override direct dependencies of the context they're applied to, whereas unanchored ones (produced by `within`) override bindings for transitive dependencies as well.
 
 ### Parameters
 
