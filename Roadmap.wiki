@@ -1,25 +1,3 @@
-== Release 1.1 ==
-
-Second major release of LensKit. It includes a number of algorithm improvements, many enhancements to the evaluator, and more.  View the [[http://lenskit.grouplens.org/devel/release-notes.html|snapshot release notes]] for more details of what has been done.
-
-We are currently planning to release LensKit 1.1 in March.
-
-This release will feature a number of improvements, including:
-
-* (done) Enhanced Maven archetypes (including a “fancy” archetype for building more sophisticated evaluation projects)
-* (done) Side channels for sparse vectors, allowing rating predictors to provide additional information (such as confidence or neighborhood size) about their predictions. The item-item CF implementation uses this to report the number of neighbors used for each prediction.
-* (done) Additional facilities for building and configuring iterative algorithms
-* (to do) Implicit feedback support in the evaluator and user-user CF algorithm
-* (to do) Simple Java API for recommender evaluation
-* (in progress) Lots more documentation
-* (in progress) Refactored Slope-One implementation to improve memory use and code reuse with item-item CF
-
-We are also working on a module to integrate GraphChi with LensKit, and plan to have its first release shortly after the LensKit 1.1 release.
-
-=== <<query milestone=1.1&status=open&status=new Open Issues>> ===
-
-<<issues milestone=1.1&status=open&status=new>>
-
 == Release 1.2 ==
 
 Future LensKit release. Highlights:
