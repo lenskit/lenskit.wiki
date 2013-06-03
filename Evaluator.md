@@ -190,6 +190,13 @@ dumpGraph {
 
 `algorithm` is both a directive and a function, so you can run it separately and assign its return value to a variable to share an algorithm definition between `trainTest` and `dumpGraph` commands.
 
+The `dumpGraph` command also takes a couple other directives:
+
+`domain`
+:   Specifies the preference domain, as in a data source.
+`daoType`
+:   Specifies the type (class or interface) of DAOs that will be used in the configuration.  This allows configurations of components that depend on subclasses of the DAO to be built and rendered.
+
 ## How it works
 
 [EvalConfigScript]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/config/EvalConfigScript.html 
