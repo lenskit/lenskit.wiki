@@ -194,6 +194,7 @@ The `dumpGraph` command also takes a couple other directives:
 
 `domain`
 :   Specifies the preference domain, as in a data source.
+
 `daoType`
 :   Specifies the type (class or interface) of DAOs that will be used in the configuration.  This allows configurations of components that depend on subclasses of the DAO to be built and rendered.
 
