@@ -3,6 +3,7 @@
 Future LensKit release. Highlights:
 
 * Improved configuration capabilities (load algorithm configuration files in deployed applications)
+* Easier-to-use evaluation runner
 
 === <<query milestone=1.2&status=open&status=new Open Issues>> ===
 
@@ -13,5 +14,10 @@ Future LensKit release. Highlights:
 == Release 2.0 ==
 
 LensKit 2.0 is a future release, planned for late summer 2013, where we will allow ourselves to break API compatibility in [[publicly compatible|http://lenskit.grouplens.org/versioning.html]] classes.
+
+Highlights:
+* Finish RP/IS fork (started in #164)
+* Rethink data access interface
+* Simplify scoring/recommendation interfaces
 
 * <<query milestone=2.0 Tickets>> — milestone 2.0 is used to track tickets that propose API-incompatible changes.
