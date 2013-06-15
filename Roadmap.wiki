@@ -13,7 +13,7 @@ Future LensKit release. Highlights:
 
 == Release 2.0 ==
 
-LensKit 2.0 is a future release, planned for late summer 2013, where we will allow ourselves to break API compatibility in [[publicly compatible|http://lenskit.grouplens.org/versioning.html]] classes.
+LensKit 2.0 is a future release, planned for late summer 2013, where we will allow ourselves to break API compatibility in [[http://lenskit.grouplens.org/versioning.html|publicly compatible]] classes.
 
 Highlights:
 * Finish RP/IS fork (started in #164)
