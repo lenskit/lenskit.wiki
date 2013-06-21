@@ -52,24 +52,6 @@ project that uses the Maven `src` and `target` directory structures
 appropriately, and can scale to multiple evaluation and analysis
 scripts.
 
-### Installing LensKit
-
-While LensKit 1.0.2 has a version of the simple archetype, the
-archetypes have been greatly improved since then. We recommend using
-the current development version of LensKit for archetype-based
-projects until 1.1 is released
-([currently planned for March](Roadmap)).
-
-To get LensKit, install it from the Mercurial repository:
-
-    $ hg clone http://bitbucket.org/grouplens/lenskit
-    $ cd lenskit
-    $ mvn -P '!integration-tests' install
-
-This will make the archetypes available in your local Maven repository
-(stored by default in your home directory), and the rest of this guide
-will work.
-
 ### From the command-line
 
 To create the project from the command-line use:
@@ -77,7 +59,7 @@ To create the project from the command-line use:
     mvn archetype:generate \
       -DarchetypeGroupId=org.grouplens.lenskit \
       -DarchetypeArtifactId=lenskit-archetype-simple-analysis \
-      -DarchetypeVersion=1.1-SNAPSHOT \
+      -DarchetypeVersion=1.1 \
       -DinteractiveMode=no \
       -DgroupId=org.your.group \
       -DartifactId=your-project-name \
@@ -95,7 +77,7 @@ you are creating.  In general they can be anything you want.
 
 For cut-and-paste convenience, here's an unformatted version of the same command-line:
 
-    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.1-SNAPSHOT -DinteractiveMode=no -DgroupId=org.your.group -DartifactId=your-project-name -Dversion=0.1
+    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.1 -DinteractiveMode=no -DgroupId=org.your.group -DartifactId=your-project-name -Dversion=0.1
 
 Maven will run for a while, after which `your-directory-name` will
 exist, populated with your new project!
@@ -274,7 +256,7 @@ After configuring a builder, you also need to configure your data source. The re
 ```java
 LenskitRecommenderEngineFactory factory = new LenskitRecommenderEngineFactory();
 factory.setDAOFactory(new SimpleFileRatingDAO.Factory(fileName));
-factory.bind(RatingPredictor.class).to(ItemItemRatingPredictor.class);
+factory.bind(ItemScorer.class).to(ItemItemScorer.class);
 
 /* configure a normalizer and baseline predictor */
 factory.bind(UserVectorNormalizer.class, VectorNormalizer.class)
@@ -313,12 +295,12 @@ If you prefer to create your maven projects a different way, the necessary depen
 <dependency>
   <groupId>org.grouplens.lenskit</groupId>
   <artifactId>lenskit-core</artifactId>
-  <version>1.1-SNAPSHOT</version>
+  <version>1.1</version>
 </dependency>
 <dependency>
   <!-- to get the k-NN recommenders -->
   <groupId>org.grouplens.lenskit</groupId>
   <artifactId>lenskit-knn</artifactId>
-  <version>1.1-SNAPSHOT</version>
+  <version>1.1</version>
 </dependency>
 ```
