@@ -59,7 +59,7 @@ To create the project from the command-line use:
     mvn archetype:generate \
       -DarchetypeGroupId=org.grouplens.lenskit \
       -DarchetypeArtifactId=lenskit-archetype-simple-analysis \
-      -DarchetypeVersion=1.1 \
+      -DarchetypeVersion=1.2 \
       -DinteractiveMode=no \
       -DgroupId=org.your.group \
       -DartifactId=your-project-name \
@@ -77,7 +77,7 @@ you are creating.  In general they can be anything you want.
 
 For cut-and-paste convenience, here's an unformatted version of the same command-line:
 
-    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.1 -DinteractiveMode=no -DgroupId=org.your.group -DartifactId=your-project-name -Dversion=0.1
+    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.2 -DinteractiveMode=no -DgroupId=org.your.group -DartifactId=your-project-name -Dversion=0.1
 
 Maven will run for a while, after which `your-directory-name` will
 exist, populated with your new project!
@@ -254,17 +254,19 @@ needed.
 After configuring a builder, you also need to configure your data source. The recommendation framework depends on having access to data sources via the RatingDataAccessObject interface.
 
 ```java
-LenskitRecommenderEngineFactory factory = new LenskitRecommenderEngineFactory();
-factory.setDAOFactory(new SimpleFileRatingDAO.Factory(fileName));
-factory.bind(ItemScorer.class).to(ItemItemScorer.class);
+LenskitConfiguration config = new LenskitConfiguration();
+config.setDAOFactory();
+config.bind(ItemScorer.class).to(ItemItemScorer.class);
 
 /* configure a normalizer and baseline predictor */
-factory.bind(UserVectorNormalizer.class, VectorNormalizer.class)
-       .to(BaselineSubtractingNormalizer.class);
-factory.bind(BaselinePredictor.class)
-       .to(ItemUserMeanPredictor.class);
+config.bind(UserVectorNormalizer.class, VectorNormalizer.class)
+      .to(BaselineSubtractingNormalizer.class);
+config.bind(BaselinePredictor.class)
+      .to(ItemUserMeanPredictor.class);
 
-RecommenderEngine engine = factory.create();
+DAOFactory dao = new SimpleFileRatingDAO.Factory(fileName);
+
+RecommenderEngine engine = LenskitRecommenderEngine.build(dao, config);
 
 /* get the and use the recommender */
 Recommender rec = engine.open();
@@ -295,12 +297,12 @@ If you prefer to create your maven projects a different way, the necessary depen
 <dependency>
   <groupId>org.grouplens.lenskit</groupId>
   <artifactId>lenskit-core</artifactId>
-  <version>1.1</version>
+  <version>1.2</version>
 </dependency>
 <dependency>
   <!-- to get the k-NN recommenders -->
   <groupId>org.grouplens.lenskit</groupId>
   <artifactId>lenskit-knn</artifactId>
-  <version>1.1</version>
+  <version>1.2</version>
 </dependency>
 ```
