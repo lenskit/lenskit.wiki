@@ -2,11 +2,11 @@
 
 LensKit provides a flexible framework for conducting offline evaluations of recommenders. Currently, train-test evaluation of recommender prediction accuracy is supported; in the future, additional evaluation methods will be added.
 
-Evaluation is configured via Groovy scripts. A simple configuration looks a lot like a sectioned key-value configuration file. For more sophisticated evaluation needs, the full power of Groovy is available.
+Evaluation is configured using a scripting language built on Groovy. A simple configuration looks a lot like a sectioned key-value configuration file. For more sophisticated evaluation needs, the full power of Groovy is available.
 
-[Command]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/Command.html
+[EvalTask]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/EvalTask.html
 
-Unfortunately, this guide does not yet fully describe all the evaluator's capabilities.  The commands available are all subclasses of [Command][]; you can explore those for more commands and directives.
+Unfortunately, this guide does not yet fully describe all the evaluator's capabilities.  The commands available are all subclasses of [EvalTask][]; you can explore those for more commands and directives.
 
 ## Intro & Example
 
@@ -67,25 +67,105 @@ trainTest("item-item algorithm") {
 }
 ```
 
-The `lenskit-eval` and `lenskit-eval-demo` modules contain further examples of evaluator configuration in their integration tests.
+[Maven plugin]: http://lenskit.grouplens.org/maven-site/lenskit-eval-maven-plugin
 
-If this is saved in `eval.groovy`, it can be run by running `lenskit-eval` from the binary distribution, or the `org.grouplens.lenskit.eval.cli.EvalCLI` class.
+If this is saved in `eval.groovy`, it can be run by running `lenskit-eval` from the binary distribution, the `org.grouplens.lenskit.eval.cli.EvalCLI` class, or the `run-eval` MOJO in the [Maven plugin][].
 
-## General Structure
+## Simple Scripts
 
 [EvalTask]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/EvalTask.html
 
-LensKit evaluations operate by running a set of ''tasks'' (the [EvalTask][] interface). In the example above, two tasks are defined; a `crossfold` task and a `trainTest` task.  The `def` assigns the crossfold task to a variable so it can be depended on. The last block in the configuration is returned from the Groovy script, and is the task to run. In this example, it is a `trainTest` block, indicating that a train-test evaluation is to be run.
+LensKit evaluations operate by running a set of ''tasks'' (the [EvalTask][] interface). In the example above, two tasks are defined; a `crossfold` task and a `trainTest` task.  The `def` assigns the results of the crossfold task to a variable so they can be used later. 
 
-Other Groovy code is permitted inside and before the evaluator block. So a script can import classes and parameters, define variables, query the environment, set up prerequisite tasks, etc., until it finally set up a task to run.
+Other Groovy code is permitted inside and before the evaluator block. So a script can import classes and parameters, define variables, query the environment, etc.
+
+## Targets
+
+LensKit eval scripts can also define *targets* to allow complex evaluations to be run in a piecewise fashion.  A target is just like an Ant target: a named sequence of tasks to run.  Targets can also depend on other targets.
+
+Here's a rewrite of the script to use targets:
+
+```groovy
+import org.grouplens.lenskit.RatingPredictor
+import org.grouplens.lenskit.eval.data.crossfold.RandomOrder
+
+import org.grouplens.lenskit.knn.item.ItemItemRatingPredictor
+import org.grouplens.lenskit.knn.item.ItemSimilarity
+import org.grouplens.lenskit.knn.params.NeighborhoodSize
+import org.grouplens.lenskit.knn.user.UserSimilarity
+import org.grouplens.lenskit.knn.user.UserUserRatingPredictor
+
+import org.grouplens.lenskit.transform.normalize.BaselineSubtractingUserVectorNormalizer
+import org.grouplens.lenskit.transform.normalize.MeanVarianceNormalizer
+import org.grouplens.lenskit.transform.normalize.UserVectorNormalizer
+import org.grouplens.lenskit.transform.normalize.VectorNormalizer
+
+import org.grouplens.lenskit.params.Damping
+import org.grouplens.lenskit.baseline.*
+
+// use the target method to define a target
+def ml100k = target("crossfold") {
+    crossfold("ml-100k") {
+        source csvfile("ml-100k/u.data") {
+            delimiter "\t"
+            domain {
+                minimum 1.0
+                maximum 5.0
+                precision 1.0
+            }
+        }
+        order RandomOrder
+        holdout 10
+        partitions 5
+    }
+}
+
+target("evaluate") {
+    // require the crossfold target to be run first
+    // can also require it by name
+    requires ml100k
+
+    trainTest("item-item algorithm") {
+        dataset ml100k
+   
+        // Three different types of output for analysis.
+        output "eval-results.csv"
+        predictOutput "eval-preds.csv"
+        userOutput "eval-user.csv"
+   
+        metric CoveragePredictMetric
+        metric RMSEPredictMetric
+        metric NDCGPredictMetric
+   
+        algorithm("ItemItem") {
+            bind RatingPredictor to ItemItemRatingPredictor
+            bind BaselinePredictor to ItemUserMeanPredictor
+            bind VectorNormalizer to MeanVarianceNormalizer
+            bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
+            within ItemSimilarity set Damping to 100.0d
+            set NeighborhoodSize to 30
+        }
+    }
+}
+```
+
+### Tasks and Targets
+
+When a task, such as `trainTest` or `crossfold`, is invoked outside of a target, the task is configured and run (with its `execute()` method) immediately, and the value it yields is returned.  When the task is run within a `target` block, its execution is deferred: it is added to the open target's list of tasks, and the task itself is returned.  The tasks's configuration block is run, to set it up, but the `execute()` method is not invoked until the target is executed.
+
+A task is a `Future` of its value.  You can use an unexecuted task as the parameter to a configuration directive, such as `dataset`, so long as that directive is used within a target; the evaluator takes care of supplying the real value once the task has been executed.  This allows the `dataset ml100k` line to work in the target-based example: since the crossfold target is run before evaluate, the task will be executed, and its value supplied, before the evaluate target and its `trainTest` task are executed.
+
+The return value of the `target` method is the last task added to the target.
+
+The default target can be specified with `defaultTarget`.
 
 ## Running Evaluations
 
 Evaluations can be run from the command line using the `org.grouplens.lenskit.eval.cli.EvalCLI` class. The `lenskit-package` project, responsible for building the binary distribution, creates a `lenskit-eval` script which runs this class with all of LensKit and its dependencies on the classpath.
 
-The command line runner operates much like a traditional build tool such as Ant or Make: it looks for a configuration file (either `eval.groovy` in the current directory, or the file specified by the `-f` command line option) and reads it to get the tasks. If the config script returns a task (which it will do if the last block in your script is a task definition), that is the default task; if no other options are specified, that task will be run.
+The command line runner operates much like a traditional build tool such as Ant or Make: it looks for a configuration file (either `eval.groovy` in the current directory, or the file specified by the `-f` command line option) and reads it to get the targets.  If no targets are defined, the runner terminates; it assumes that the script just executed tasks directly rather than using targets.
 
-To specify specific task(s) to run, just specify them as command line arguments. All non-option arguments are interpreted as task names. Specifying no tasks tells the evaluator to run the default task; in most scripts, this is the last task in the file. Specifically, it is the object returned by running the script, if it is a task; Groovy scripts return the result of their last statement or expression, so placing your default task last will achieve this effect.
+To specify specific targets to run, just specify them as command line arguments. All non-option arguments are interpreted as target  names. Specifying no targets tells the evaluator to run the default target, if there are targets and one is defined.
 
 If you have additional directories or JARs containing classes you need for your evaluation, the `-C` option allows you to add them to the classpath.
 
@@ -204,35 +284,44 @@ The `dumpGraph` command also takes a couple other directives:
 
 ## How it works
 
-[EvalConfigScript]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/config/EvalConfigScript.html 
-Evaluation scripts are Groovy scripts, compiled as subclasses of [EvalConfigScript][]. Using Groovy's meta-programming support for creating domain-specific languages along with builder objects, they are high-level scripts that can rather easily rune valuations.
+[EvalScript]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/script/EvalScript.html 
+Evaluation scripts are Groovy scripts, compiled as subclasses of [EvalScript][]. Using Groovy's meta-programming support for creating domain-specific languages along with builder objects, they are high-level scripts that can rather easily run evaluations.
 
-[Command]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/config/Command.html 
-At the top level, [Command][] classes provide the entry point to configuring a recommender. Commands are registered by name in `META-INF/lenskit-eval/methods/<method>.properties` files on the classpath. For example, the train-test evaluator is registered with the following content in `META-INF/lenskit-eval/methods/trainTest.properties`:
+[EvalTask]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/EvalTask.html
+
+At the top level, [EvalTask][] classes provide the entry point to configuring a recommender. Commands are registered by name in `META-INF/lenskit-eval/methods/<method>.properties` files on the classpath. For example, the train-test evaluator is registered with the following content in `META-INF/lenskit-eval/methods/trainTest.properties`:
 
 ```
-builder=org.grouplens.lenskit.eval.traintest.TrainTestEvalCommand
+task=org.grouplens.lenskit.eval.traintest.TrainTestEvalTask
 ```
 
-[TrainTestEvalCommand]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/traintest/TrainTestEvalCommand.html 
-This tells the configurator that, when looking for a method called `trainTest`, instantiate the builder [TrainTestEvalCommand][], configure it using an appropriate constructor, invoke its `call()` method, and return the output. If the last argument to the method is a closure, it invoked to configure the builder prior to calling `call()`.
+[TrainTestEvalTask]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/traintest/TrainTestEvalTask.html
 
-### Configuring commands
+This tells the configurator that, when looking for a method called `trainTest`, instantiate the task [TrainTestEvalCommand][], configure it using an appropriate constructor, invoke its `execute()` method, and return the output. If the last argument to the method is a closure, it invoked to configure the builder prior to calling `execute()`.
 
-[ConfigDelegate]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/config/ConfigDelegate.html 
-When a command is configured with a closure, the closure is invoked with appropriate bridge object as its ''delegate''. This delegate is responsible for handing individual directives. The default delegate is [ConfigDelegate][], which resolves directives against the methods of the command using reflection. For a directive `foo`:
+Methods can also be registered for builders; in this case, the `build()` method is called rather than `execute()`.  Also, unlike tasks, builders are always run immediately, even when they are used within a target.
 
-- If there exists a `setFoo` method, it is used. Arguments are converted using Groovy's standard conversions; in addition, `String`s are allowed to be converted to `File`s and classes with public no-arg constructors instantiated. If no method directly exists, but there is a single-argument `setFoo` whose type has an available builder, the builder is instantiated with the non-closure arguments to the directive, configured with the closure (and a builder delegate), and the method is used.
-- If there's an `addFoo`, it is used just as `setFoo`, with one additional rule: if given a single argument which implements `Supplier<List<X>>`, where `X` is the parameter type to `addFoo`, `addFoo` is called multiple times, once with each element of the list. This is how adding the crossfolder as a dataset works, as it produces multiple data sets.
-- Otherwise, look for a named builder and instantiate it, looking in `META-INF/lenskit-eval/methods` as described above.
+### Configuring builders and tasks
+
+[DefaultConfigDelegate]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/script/DefaultConfigDelegate.html 
+
+When a command is configured with a closure, the closure is invoked with appropriate bridge object as its *delegate*. This delegate is responsible for handing individual directives. The default delegate is [DefaultConfigDelegate][], which resolves directives against the methods of the command using reflection. For a directive `foo`:
+
+- If the value is a future that has not yet completed, schedule the directive to actually be called when the future is available.
+- If there exists a `setFoo` method, it is used. Arguments are converted using Groovy's standard conversions; in addition, a single `String` argument can be be converted to a `File` and classes with public no-arg constructors are automatically instantiated.  If no method directly exists, but there is a single-argument `setFoo` whose type has an available builder, the builder is instantiated with the non-closure arguments to the directive, configured with the closure (and a builder delegate), and the method is used.
+- If there's an `addFoo`, it is used just as `setFoo`, with one additional rule: if given a single argument which implements `List<X>`, where `X` is the parameter type to `addFoo`, `addFoo` is called multiple times, once with each element of the list. This is how adding the crossfolder as a dataset works, as it produces multiple data sets.
+- Otherwise, look for a named builder or task and instantiate it, looking in `META-INF/lenskit-eval/methods` as described above.
 
 Therefore, the JavaDoc for the various builder classes serves as a complete reference to the configuration directives available for any particular class.
-[ConfigDelegate]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/config/ConfigDelegate.html 
+
+[ConfigDelegate]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/script/ConfigDelegate.html 
+
 An alternate delegate can be configured for a builder by annotating the builder class with the [ConfigDelegate][] annotation.
 
 ### Locating commands
 
-[DefaultBuilder]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/config/DefaultBuilder.html 
-If a type is annotated with the [DefaultBuilder][] annotation, then the configuration engine will attempt to use the builder specified in the annotation to build it when needed (e.g. to fill the argument of a `setFoo` or `addFoo` method).
+[BuiltBy]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/script/BuiltBy.html 
+
+If a type is annotated with the [BuiltBy][] annotation, then the configuration engine will attempt to use the builder specified in the annotation to build it when needed (e.g. to fill the argument of a `setFoo` or `addFoo` method).
 
 Builders can also be registered in properties files. The `META-INF/lenskit-eval/builders.properties` file maps class names to builder class names. All files with that path are read from the classpath to locate builders.
