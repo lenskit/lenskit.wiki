@@ -42,7 +42,7 @@ While the item recommender returns a list, and most implementations order the li
 
 ## Putting It All Together
 
-In most algorithms, the components work together like this:
+In most algorithms, the components work together like this (an arrow A → B means A uses B):
 
 ![Core recommender components](scorer-arch.svg)
 
