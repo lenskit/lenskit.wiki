@@ -6,5 +6,15 @@ Highlights:
 * Finish RP/IS fork (started in #164)
 * Rethink data access interface
 * Simplify scoring/recommendation interfaces
+* Simplified configuration
 
 * <<query milestone=2.0 Tickets>> — milestone 2.0 is used to track tickets that propose API-incompatible changes.
+
+== Release 2.1 ==
+
+LensKit 2.1 is a future release is the next feature release after 2.0.
+
+Highlights:
+- Re-introduce the ability to have different DAOs for model-building and runtime.
+
+* <<query milestone=2.1 Tickets>>
