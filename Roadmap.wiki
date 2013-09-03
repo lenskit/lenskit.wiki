@@ -1,14 +1,10 @@
-== Release 2.0 ==
+== Release 2.0.1 ==
 
-LensKit 2.0 is a future release, planned for late summer 2013, where we will allow ourselves to break API compatibility in [[http://lenskit.grouplens.org/versioning.html|publicly compatible]] classes.
+Bugfix release for LensKit 2.0
 
-Highlights:
-* Finish RP/IS fork (started in #164)
-* Rethink data access interface
-* Simplify scoring/recommendation interfaces
-* Simplified configuration
+=== <<query milestone=2.0.1&status=open&status=new Open issues>> ===
 
-* <<query milestone=2.0 Tickets>> — milestone 2.0 is used to track tickets that propose API-incompatible changes.
+<<issues milestone=2.0.1&status=open&status=new>>
 
 == Release 2.1 ==
 
@@ -17,4 +13,6 @@ LensKit 2.1 is a future release is the next feature release after 2.0.
 Highlights:
 - Re-introduce the ability to have different DAOs for model-building and runtime.
 
-* <<query milestone=2.1 Tickets>>
+=== <<query milestone=2.1&status=open&status=new Open issues>> ===
+
+<<issues milestone=2.1&status=open&status=new>>
