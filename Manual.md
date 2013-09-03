@@ -7,6 +7,7 @@ this is the table of contents and suggested reading order.
 -   [Getting Started](GettingStarted)
 -   [Configuring LensKit](Configuration)
 -   [Using the Evaluator](Evaluator)
+-   [Anatomy of a Recommender](RecommenderAnatomy)
 -   [Common Recommender Components](Components)
 -   [Algorithm Families](Algorithms)
     -   [Item-Item CF](ItemItemCF)
