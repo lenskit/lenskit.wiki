@@ -1,7 +1,5 @@
 # Anatomy of a LensKit Recommender
 
-> **Note:** This documentation is based on LensKit 2.0.  It should be mostly applicable to LensKit 1.x, but some details aren't quite correct for older LensKit versions.
-
 LensKit has many different interfaces and components, so it can seem a bit hard to know where to get started with designing or implementing a new algorithm.  Hopefully this page will clear up a lot of the confusion and help you understand how LensKit thinks about recommendation.
 
 ## Scoring Items
