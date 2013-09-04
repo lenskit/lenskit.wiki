@@ -14,12 +14,13 @@ Configuring [UserUserItemScorer][] as your [ItemScorer][] implementation is the 
 ```groovy
 bind ItemScorer to UserUserItemScorer
 // use item-user mean when user-user fails
-bind BaselinePredictor to ItemUserMeanPredictor
+bind (BaselineScorer,ItemScorer) to UserMeanItemScorer
+bind (UserMeanBaseline,ItemScorer) to ItemMeanRatingItemScorer
 // normalize by subtracting a baseline
 bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
 within (UserVectorNormalizer) {
     // for normalization, just center on user means
-    bind BaselinePredictor to UserMeanPredictor
+    bind (UserMeanBaseline,ItemScorer) to GlobalMeanRatingItemScorer
 }
 set NeighborhoodSize to 30
 ```

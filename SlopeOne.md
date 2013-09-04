@@ -10,7 +10,8 @@ The simplest way to use the Slope One algorithm in a recommender is to bind the 
 
 ```groovy
 bind ItemScorer to SlopeOneItemScorer
-bind BaselinePredictor to ItemUserMeanPredictor
+bind (BaselineScorer,ItemScorer) to UserMeanItemScorer
+bind (UserMeanBaseline,ItemScorer) to ItemMeanRatingItemScorer
 set DeviationDamping to 0.0d
 ```
 
@@ -32,7 +33,6 @@ The [SlopeOneModel][] consists of two matrices, one to store deviation values an
 
 [Deviation Damping]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/slopeone/DeviationDamping.html
 
-- `BaselinePredictor`: The baseline predictor is used as a fallback when a rating cannot be predicted using the Slope One algorithm. The default is to not use a baseline.
 - `@DeviationDamping`: The only configurable parameter for Slope One is [Deviation Damping][]. This is a constant value that is added to the number of coratings when calculating the deviation of an item pair. The default value for this parameter is 0.
 
   

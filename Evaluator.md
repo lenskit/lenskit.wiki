@@ -58,7 +58,8 @@ trainTest("item-item algorithm") {
    
    algorithm("ItemItem") {
       bind RatingPredictor to ItemItemRatingPredictor
-      bind BaselinePredictor to ItemUserMeanPredictor
+      bind (BaselineScorer,ItemScorer) to UserMeanItemScorer
+      bind (UserMeanBaseline,ItemScorer) to ItemMeanRatingItemScorer
       bind VectorNormalizer to MeanVarianceNormalizer
       bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
       within ItemSimilarity set Damping to 100.0d
@@ -139,7 +140,8 @@ target("evaluate") {
    
         algorithm("ItemItem") {
             bind RatingPredictor to ItemItemRatingPredictor
-            bind BaselinePredictor to ItemUserMeanPredictor
+            bind (BaselineScorer,ItemScorer) to UserMeanItemScorer
+            bind (UserMeanBaseline,ItemScorer) to ItemMeanRatingItemScorer
             bind VectorNormalizer to MeanVarianceNormalizer
             bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
             within ItemSimilarity set Damping to 100.0d
@@ -228,7 +230,7 @@ Cross-folding — splitting a single data set into train-test sets — is suppor
 - `source`: the input data
 - `partitions`: the number of train-test splits to create.
 - `holdout N`: hold out ''N'' items per user.
-- `holdout f`: hold out a fraction ''f'' of each user's items.
+- `holdoutFraction f`: hold out a fraction ''f'' of each user's items.
 - `order`: specify an ordering for user items prior to holdout. Can be either [RandomOrder][] for random splitting or [TimestampOrder][] for time-based splitting.
 - `name`: a name for the data source, used for referring to the task & the default output names. The string parameter to the crossfold directive, if provided, sets the name.
 - `train`: a format string taking a single integer specifying the name of the training data output files, e.g. `ml-100k.train.%d.csv`. The default is `name + ".train.%d.csv"`. The format string is applied to the number of the partition.

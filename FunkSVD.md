@@ -31,7 +31,7 @@ The FunkSVD item scorer uses a [FunkSVDModel][], which in turn is built by [Funk
 
 Here are some of the additional configuration points (‘@’ indicates a parameter to be set with `set` rather than `bind`):
 
-[BaselinePredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/baseline/BaselinePredictor.html
+[@BaselineScorer]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/baseline/BaselineScorer.html
 [@FeatureCount]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/FeatureCount.html
 [@InitialFeatureValue]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/InitialFeatureValue.html
 [@UseTrailingEstimate]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/UseTrailingEstimate.html
@@ -45,7 +45,7 @@ Here are some of the additional configuration points (‘@’ indicates a parame
 [IterationCountStoppingCondition]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/iterative/IterationCountStoppingCondition.html
 [@IterationCount]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/iterative/IterationCount.html
 
-- [BaselinePredictor][] — the FunkSVD algorithm learns to predict residuals from a baseline; the baseline predictor configures what that baseline is.  `ItemUserMeanPredictor` is a good choice, and corresponds to Funk's original design.
+- [@BaselineScorer][] — the FunkSVD algorithm learns to predict residuals from a baseline; the baseline scorer configures what that baseline is.  `UserMeanItemScorer` with a baseline of `ItemMeanRatingItemScorer` is a good choice, and corresponds to Funk's original design.
 - [@FeatureCount][] — the number of latent features to learn.
 - [@InitialFeatureValue][] — the initial value to use for every user-feature and item-feature value.  The default of 0.1 is probably suitable for most applications.
 - [@LearningRate][] — the gradient descent learning rate.

@@ -12,7 +12,7 @@ The LensKit archetypes provide a basic item-item CF configuration that performs 
 // configure the item scorer
 bind ItemScorer to ItemItemScorer
 // set up a baseline predictor
-bind BaselinePredictor to ItemUserMeanPredictor
+bind (BaselineScorer,ItemScorer) to ItemMeanRatingItemScorer
 // use the baseline for normalizing user ratings
 bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
 // the default neighborhood size is 20, so the next line isn't technically needed
@@ -63,7 +63,7 @@ The item-item CF model (similarity matrix) is built by [ItemItemModelBuilder][].
 
 Indirectly, it also makes use of the following configuration points:
 
-- `UserVectorNormalizer`: A normalization applied to user rating vectors before item similarities are computed. Interesting implementations of this class include [BaselineSubtractingUserVectorNormalizer][], which subtracts the baseline prediction from each rating value, and [DefaultUserVectorNormalizer][] (the default) with its `VectorNormalizer` bound to [MeanVarianceNormalizer][] or [IdentityVectorNormalizer][] (the default).
+- `UserVectorNormalizer`: A normalization applied to user rating vectors before item similarities are computed. Interesting implementations of this class include [BaselineSubtractingUserVectorNormalizer][], which subtracts the baseline score from each rating value, and [DefaultUserVectorNormalizer][] (the default) with its `VectorNormalizer` bound to [MeanVarianceNormalizer][] or [IdentityVectorNormalizer][] (the default).
 - `UserHistorySummarizer`: The summarizer for building user vectors for item similarity computation. By default, extracts rating vectors. If you don't do anything special using context-dependent bindings, the same user history summarizer will be used for both the model build and item scoring phases.
 
 ### Similarity function
