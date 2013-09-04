@@ -4,6 +4,17 @@
 
 On LensKit and Grapht, we use a branching policy based on [git-flow][].  The default branch is used in place of git-flow's `develop` branch, and `stable` takes the place of `master`.  So the default branch is always the current trunk of development, with all completed features merged in.  Also, we do not currently use release branches, although that might change in the future.
 
+We therefore have four types of branches:
+
+`default`
+:   The main line of new development.
+`stable`
+:   The current release.
+`feature/user-issue-name`
+:   A feature-in-progress, to be merged into `default`.
+`hotfix/release-dscr`
+:   A hotfix-in-progress, to be released.
+
 ### Developing a New Feature
 
 New features, and bugfixes for the main line of development, are developed in feature branches.  These branches are initiated from the default branch, and are named `feature/<user>-<issue>-description`.  The description should be very short, with words separated by hyphens.  The issue is the ticket number associated with the feature or change, if there is one; if there is no ticket, just name it `feature/user-description`.  The user is just a user identifier, typically your BitBucket username.  It should be short and alphanumeric.
