@@ -8,10 +8,13 @@ We therefore have four types of branches:
 
 `default`
 :   The main line of new development.
+
 `stable`
 :   The current release.
+
 `feature/user-issue-name`
 :   A feature-in-progress, to be merged into `default`.
+
 `hotfix/release-dscr`
 :   A hotfix-in-progress, to be released.
 
