@@ -19,14 +19,14 @@ Certain components, defined in the `lenskit-api` module, are commonly provided b
 [GlobalItemScorer]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/GlobalItemScorer.html
 [GlobalRatingPredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/GlobalRatingPredictor.html
 [GlobalItemRecommender]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/GlobalItemRecommender.html
-[BaselinePredictor]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/baseline/BaselinePredictor.html
+[@BaselineScorer]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/baseline/BaselineScorer.html
 
 - An [ItemScorer][] computes user-specific scores for items. These scores represent some concept of relevance or usefulness of the item to the user, with higher scores being more relevant.  The interface itself makes no particular guarantees about the range or interpretation of the scores, other than that higher scores are in some sense better; the specific implementation that is configured may provide additional guarantees.
-- A [RatingPredictor][] predicts preferences, in the same scale as the ratings the system collects from users.  This interface is similar to  `ItemScorer`; it currently extends `ItemScorer`, but this relationship is deprecated and will be removed in LensKit 2.0.  The default implementation, [SimpleRatingPredictor][], wraps the item scorer and clamps its scores to the rating range (if one is specified; if no [PreferenceDomain][] is configured, the scores are used unclamped).  The default rating predictor also supplies predictions from a [baseline predictor](#markdown-header-baseline-predictors), if one is configured, for items for which the item scorer cannot compute a score.
+- A [RatingPredictor][] predicts preferences, in the same scale as the ratings the system collects from users.  This interface is similar to  `ItemScorer`.  The default implementation, [SimpleRatingPredictor][], wraps the item scorer and clamps its scores to the rating range (if one is specified; if no [PreferenceDomain][] is configured, the scores are used unclamped).  The default rating predictor also supports a baseline item scorer, annotated with [@BaselineScorer][], that it consults for items for which the primary item scorer does not return a score.
 - An [ItemRecommender][] recommends items for a user.  The default implementation, [TopNItemRecommender], returns the top *N* items as scored by the item scorer.
 - The [GlobalItemScorer][] interface is like `ItemScorer`, except it scores items with respect to an item (or set of items) but ''not'' with respect to a user.  It, along with related interfaces [GlobalRatingPredictor][] and [GlobalItemRecommender][], is useful for producing global statistic scores for new users, or for doing “people who bought the items in your shopping cart also bought X, Y, or Z” recommendations.
 
-[Individual algorithms](Algorithms) define many of their own internal components.
+[Individual algorithms](Algorithms) define many of their own internal components.  [Anatomy of a Recommender](ReommenderAnatomy) discusses in more detail the relationships of various components to build a full recommender configuration.
 
 ## Internal Components
 
