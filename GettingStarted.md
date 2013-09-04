@@ -59,7 +59,7 @@ To create the project from the command-line use:
     mvn archetype:generate \
       -DarchetypeGroupId=org.grouplens.lenskit \
       -DarchetypeArtifactId=lenskit-archetype-simple-analysis \
-      -DarchetypeVersion=1.2 \
+      -DarchetypeVersion=2.0 \
       -DinteractiveMode=no \
       -DgroupId=org.your.group \
       -DartifactId=your-project-name \
@@ -77,7 +77,7 @@ you are creating.  In general they can be anything you want.
 
 For cut-and-paste convenience, here's an unformatted version of the same command-line:
 
-    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=1.2 -DinteractiveMode=no -DgroupId=org.your.group -DartifactId=your-project-name -Dversion=0.1
+    mvn archetype:generate -DarchetypeGroupId=org.grouplens.lenskit -DarchetypeArtifactId=lenskit-archetype-simple-analysis -DarchetypeVersion=2.0 -DinteractiveMode=no -DgroupId=org.your.group -DartifactId=your-project-name -Dversion=0.1
 
 Maven will run for a while, after which `your-directory-name` will
 exist, populated with your new project!
@@ -255,27 +255,22 @@ After configuring a builder, you also need to configure your data source. The re
 
 ```java
 LenskitConfiguration config = new LenskitConfiguration();
-config.setDAOFactory();
+config.bind(EventDAO.class)
+      .to(dataSource);
 config.bind(ItemScorer.class).to(ItemItemScorer.class);
 
 /* configure a normalizer and baseline predictor */
 config.bind(UserVectorNormalizer.class, VectorNormalizer.class)
       .to(BaselineSubtractingNormalizer.class);
-config.bind(BaselinePredictor.class)
-      .to(ItemUserMeanPredictor.class);
+config.bind(BaselineScorer.class, ItemScorer.class)
+      .to(ItemMeanRatingPredictor.class);
 
 DAOFactory dao = new SimpleFileRatingDAO.Factory(fileName);
 
-RecommenderEngine engine = LenskitRecommenderEngine.build(dao, config);
-
 /* get the and use the recommender */
-Recommender rec = engine.open();
-try {
-  ItemRecommender irec = rec.getItemRecommender();
-  /* get recommendations from irec, or use e.g. getRatingPredictor() */
-} finally {
-   rec.close();
-}
+Recommender rec = LenskitRecommender.build(config);
+ItemRecommender irec = rec.getItemRecommender();
+/* get recommendations from irec, or use e.g. getRatingPredictor() */
 ```
 
 Once the recommender engine is created, it can be shared across threads, each of which is free to open its own recommender and interact with the system.
@@ -297,12 +292,12 @@ If you prefer to create your maven projects a different way, the necessary depen
 <dependency>
   <groupId>org.grouplens.lenskit</groupId>
   <artifactId>lenskit-core</artifactId>
-  <version>1.2</version>
+  <version>2.0</version>
 </dependency>
 <dependency>
   <!-- to get the k-NN recommenders -->
   <groupId>org.grouplens.lenskit</groupId>
   <artifactId>lenskit-knn</artifactId>
-  <version>1.2</version>
+  <version>2.0</version>
 </dependency>
 ```
