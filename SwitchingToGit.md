@@ -27,3 +27,4 @@ We have entertained, from time to time, switching to Git.  Last time this came u
     - Would still need to host Sonar; this can be done on OpenShift
     - Or we could just use Maven reports instead of hooking up to Sonar
     - Would need some care for snapshot deployments
+- Better integration with [BinTray](https://bintray.com/)
