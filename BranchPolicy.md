@@ -2,7 +2,7 @@
 
 [git-flow]: http://nvie.com/posts/a-successful-git-branching-model/
 
-On LensKit and Grapht, we use a branching policy based on [git-flow][].  The default branch is used in place of git-flow's `develop` branch, and `stable` takes the place of `master`.  So the default branch is always the current trunk of development, with all completed features merged in.  Also, we do not currently use release branches, although that might change in the future.
+On LensKit and Grapht, we use a branching policy based on [git-flow][].  The default branch is used in place of git-flow's `develop` branch, and `stable` takes the place of `master`.  So the default branch is always the current trunk of development, with all completed features merged in.
 
 We therefore have four types of branches:
 
@@ -14,6 +14,9 @@ We therefore have four types of branches:
 
 `feature/user-issue-name`
 :   A feature-in-progress, to be merged into `default`.
+
+`release/version`
+:   Branch for preparing a new release.  These branches only exist for major-minor releases, not bugfix releases (e.g. there is `release/2.1`, but not `release/2.1.1`).  Bug fixes for 2.1.1 will treat `release/2.1` as their stable branch.
 
 `hotfix/release-dscr`
 :   A hotfix-in-progress, to be released.
@@ -31,24 +34,15 @@ Once the feature is ready for review, push its branch to the master repository, 
 [mrp]: https://maven.apache.org/maven-release/maven-release-plugin/
 [prepare]: https://maven.apache.org/maven-release/maven-release-plugin/
 
-We want the released code to end up on the `stable` branch, while development continues on `default`.  Further, we want the release tag reference the revision `stable`.  Unfortunately, this doesn't work very well with [release:prepare][prepare] from [maven-release-plugin][mrp].  Fortunately, `release:prepare` doesn't do a whole lot, so it isn't too much work to do its work manually.
+We want the released code to end up on the `stable` branch, while development continues on `default`.  Further, we want the release tag reference the revision `stable`.  Unfortunately, this doesn't work very well with [release:prepare][prepare] from [maven-release-plugin][mrp].  Fortunately, `release:prepare` doesn't do a whole lot, so it isn't too much work to do its work manually.  Also, release branches help keep things clean.
 
-To make a release of LensKit (everything is orthogonal for Grapht):
-
-~~~~
-$ hg status                       # should be clean
-$ hg up default                   # start on default branch
-$ hg merge stable                 # so dev trunk is p1(release)
-$ hg revert -r default --all      # get pristine default sources
-$ mvn release:update-versions     # set versions to the new release version
-$ edit pom.xml                    # and change the <tag> under SCM
-$ hg commit                       # commit updated versions (on stable)
-$ hg tag lenskit-<release>        # create tag
-$ hg branch default               # re-start the default branch
-$ mvn release:update-versions     # set versions to new SNAPSHOT
-$ hg commit                       # commit new version numbers on default
-~~~~
+1. When the release is feature-complete, branch the code as `release/version` from `default` (or, for a bugfix release, from `stable`.
+2. Prepare the release, with any last-minute bugfixes, on `release/version`.  This includes running `mvn release:prepare` on the release branch.  At the end of this, the release will be tagged on `release/version`, and the Maven version should be X.Y.Z+1-SNAPSHOT.
+3. Graft bugfixes from the release version to `default`.
+4. Deploy the release from the tag.
+5. If the release is a new most-current version of LensKit (e.g. not 2.0.3 when 2.1 has been released), then go to the `stable` branch and merge the `lenskit-VER` tag into `stable`.  At this point, there should be no differences between `stable` and `lenskit-VER`.  Re-tag this version as `lenskit-VER` (overriding the previous tag).
+6. Once a release branch will receive no further fixes, close it.
 
 ### Creating a Hotfix
 
-If there is a bug we need to fix in the released version of LensKit, this will happen in a branch called `hotfix/<version>-description`.  Branch it off of `stable`, bump the version to `X.Y.Z-SNAPSHOT`, and start making the fix(es).  Release happens like it does for a real release from default, except it happens from the hotfix branch and the hotfix branch is closed after release.  Hotfixes also need to be cherry-picked or merged into the actual release.
+If there is a bug we need to fix in the released version of LensKit, this will happen in a branch called `hotfix/<version>-description`.  Branch it off of the `release/VER` branch for the release it's patching and start making the fix(es).  Release happens like it does for a real release from default, except it happens from the hotfix branch and the hotfix branch is closed after release.  Hotfixes also need to be cherry-picked into the `default` branch (with `hg graft`).
