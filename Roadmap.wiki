@@ -1,10 +1,10 @@
-== Release 2.0.1 ==
+== Release 2.0.2 ==
 
 Bugfix release for LensKit 2.0
 
-=== <<query milestone=2.0.1&status=open&status=new Open issues>> ===
+=== <<query milestone=2.0.2&status=open&status=new Open issues>> ===
 
-<<issues milestone=2.0.1&status=open&status=new>>
+<<issues milestone=2.0.2&status=open&status=new>>
 
 == Release 2.1 ==
 
