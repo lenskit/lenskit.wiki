@@ -13,22 +13,13 @@ Unfortunately, this guide does not yet fully describe all the evaluator's capabi
 To get started, here is an example configuration that evaluates item-item recommendation on the MovieLens 1M data set:
 
 ```groovy
-import org.grouplens.lenskit.RatingPredictor
 import org.grouplens.lenskit.eval.data.crossfold.RandomOrder
 
-import org.grouplens.lenskit.knn.item.ItemItemRatingPredictor
-import org.grouplens.lenskit.knn.item.ItemSimilarity
-import org.grouplens.lenskit.knn.params.NeighborhoodSize
-import org.grouplens.lenskit.knn.user.UserSimilarity
-import org.grouplens.lenskit.knn.user.UserUserRatingPredictor
-
-import org.grouplens.lenskit.transform.normalize.BaselineSubtractingUserVectorNormalizer
-import org.grouplens.lenskit.transform.normalize.MeanVarianceNormalizer
-import org.grouplens.lenskit.transform.normalize.UserVectorNormalizer
-import org.grouplens.lenskit.transform.normalize.VectorNormalizer
-
-import org.grouplens.lenskit.params.Damping
+import org.grouplens.lenskit.knn.NeighborhoodSize
+import org.grouplens.lenskit.knn.item.*
+import org.grouplens.lenskit.knn.user.*
 import org.grouplens.lenskit.baseline.*
+import org.grouplens.lenskit.transform.normalize.*
 
 def ml100k = crossfold("ml-100k") {
    source csvfile("ml-100k/u.data") {
@@ -57,13 +48,20 @@ trainTest("item-item algorithm") {
    metric NDCGPredictMetric
    
    algorithm("ItemItem") {
-      bind RatingPredictor to ItemItemRatingPredictor
-      bind (BaselineScorer,ItemScorer) to UserMeanItemScorer
-      bind (UserMeanBaseline,ItemScorer) to ItemMeanRatingItemScorer
-      bind VectorNormalizer to MeanVarianceNormalizer
+      // use the item-item rating predictor with a baseline and normalizer
+      bind ItemScorer to ItemItemScorer
+      bind (BaselineScorer, ItemScorer) to UserMeanItemScorer
+      bind (UserMeanBaseline, ItemScorer) to ItemMeanRatingItemScorer
       bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
-      within ItemSimilarity set Damping to 100.0d
-      set NeighborhoodSize to 30
+
+      // retain 500 neighbors in the model, use 20 for prediction
+      set ModelSize to 500
+      set NeighborhoodSize to 20
+
+      // apply some Bayesian smoothing to the mean values
+      within(BaselineScorer, ItemScorer) {
+         set MeanDamping to 25.0d
+      }
    }
 }
 ```
@@ -87,22 +85,13 @@ LensKit eval scripts can also define *targets* to allow complex evaluations to b
 Here's a rewrite of the script to use targets:
 
 ```groovy
-import org.grouplens.lenskit.RatingPredictor
 import org.grouplens.lenskit.eval.data.crossfold.RandomOrder
 
-import org.grouplens.lenskit.knn.item.ItemItemRatingPredictor
-import org.grouplens.lenskit.knn.item.ItemSimilarity
-import org.grouplens.lenskit.knn.params.NeighborhoodSize
-import org.grouplens.lenskit.knn.user.UserSimilarity
-import org.grouplens.lenskit.knn.user.UserUserRatingPredictor
-
-import org.grouplens.lenskit.transform.normalize.BaselineSubtractingUserVectorNormalizer
-import org.grouplens.lenskit.transform.normalize.MeanVarianceNormalizer
-import org.grouplens.lenskit.transform.normalize.UserVectorNormalizer
-import org.grouplens.lenskit.transform.normalize.VectorNormalizer
-
-import org.grouplens.lenskit.params.Damping
+import org.grouplens.lenskit.knn.NeighborhoodSize
+import org.grouplens.lenskit.knn.item.*
+import org.grouplens.lenskit.knn.user.*
 import org.grouplens.lenskit.baseline.*
+import org.grouplens.lenskit.transform.normalize.*
 
 // use the target method to define a target
 def ml100k = target("crossfold") {
@@ -139,13 +128,20 @@ target("evaluate") {
         metric NDCGPredictMetric
    
         algorithm("ItemItem") {
-            bind RatingPredictor to ItemItemRatingPredictor
-            bind (BaselineScorer,ItemScorer) to UserMeanItemScorer
-            bind (UserMeanBaseline,ItemScorer) to ItemMeanRatingItemScorer
-            bind VectorNormalizer to MeanVarianceNormalizer
+            // use the item-item rating predictor with a baseline and normalizer
+            bind ItemScorer to ItemItemScorer
+            bind (BaselineScorer, ItemScorer) to UserMeanItemScorer
+            bind (UserMeanBaseline, ItemScorer) to ItemMeanRatingItemScorer
             bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
-            within ItemSimilarity set Damping to 100.0d
-            set NeighborhoodSize to 30
+
+            // retain 500 neighbors in the model, use 20 for prediction
+            set ModelSize to 500
+            set NeighborhoodSize to 20
+ 
+            // apply some Bayesian smoothing to the mean values
+            within(BaselineScorer, ItemScorer) {
+                set MeanDamping to 25.0d
+            }
         }
     }
 }
