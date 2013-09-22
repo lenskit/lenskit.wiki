@@ -14,7 +14,7 @@ If your project does not use Maven, you can download the
 [binary distribution][dl] and add the `.jar` files it contains to your
 project.
 
-If you are working on Windows, you should probably consult [Developing on Windows](DevOnWindows) in addition to this document.
+If you are working on Windows, you should probably consult [[Developing on Windows|DevOnWindows]] in addition to this document.
 
 ## Developing LensKit in Eclipse
 
@@ -87,7 +87,7 @@ If you want to put the ml-100k dataset somewhere else, you will need to set the 
 
 The `etc/eclipse-codestyle.xml` file contains an Eclipse code style
 that will configure most of the LensKit style guidelines.  See the
-[Code Guidelines](CodeGuidelines) for more details on our coding
+[[Code Guidelines|CodeGuidelines]] for more details on our coding
 style.
 
 ### Various Notes

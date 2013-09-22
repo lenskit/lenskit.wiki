@@ -1,6 +1,6 @@
 ## Recommender Components
 
-LensKit is organized around ''components'', which provide various services related to recommendation. A recommender itself provides many components; [configuring a recommender](Configuration) selects the implementations and parameters of the various components.
+LensKit is organized around ''components'', which provide various services related to recommendation. A recommender itself provides many components; [[configuring a recommender|Configuration]] selects the implementations and parameters of the various components.
 
 ## Public Components
 
@@ -26,7 +26,7 @@ Certain components, defined in the `lenskit-api` module, are commonly provided b
 - An [ItemRecommender][] recommends items for a user.  The default implementation, [TopNItemRecommender], returns the top *N* items as scored by the item scorer.
 - The [GlobalItemScorer][] interface is like `ItemScorer`, except it scores items with respect to an item (or set of items) but ''not'' with respect to a user.  It, along with related interfaces [GlobalRatingPredictor][] and [GlobalItemRecommender][], is useful for producing global statistic scores for new users, or for doing “people who bought the items in your shopping cart also bought X, Y, or Z” recommendations.
 
-[Individual algorithms](Algorithms) define many of their own internal components.  [Anatomy of a Recommender](ReommenderAnatomy) discusses in more detail the relationships of various components to build a full recommender configuration.
+[[Individual algorithms|Algorithms]] define many of their own internal components.  [[Anatomy of a Recommender|ReommenderAnatomy]] discusses in more detail the relationships of various components to build a full recommender configuration.
 
 ## Internal Components
 

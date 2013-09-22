@@ -33,7 +33,7 @@ Since the R installer does not put its `bin` directory on your `PATH` by default
 </settings>
 ```
 
-You can, of course, set other properties as well, such as [`grouplens.mldata.acknowledge`](ML100K).
+You can, of course, set other properties as well, such as [[`grouplens.mldata.acknowledge`|ML100K]].
 
 ### R and Environment
 

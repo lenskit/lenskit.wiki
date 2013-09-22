@@ -46,7 +46,7 @@ In most algorithms, the components work together like this (an arrow A → B mea
 
 Both the rating predictor and the item recommender use the item scorer to generate scores, which they use to produce their respective outputs.  If you want to change the algorithm, you change the item scorer.
 
-You can use different item scorers for prediction and recommendation, using [context-sensitive configuration](Configuration).
+You can use different item scorers for prediction and recommendation, using [[context-sensitive configuration|Configuration]].
 
 Also, while the default rating predictor and item recommender use an item scorer, you can implement item recommenders and rating predictors that do not use an item scorer if you wish.
 

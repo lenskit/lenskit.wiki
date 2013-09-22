@@ -20,7 +20,7 @@ Most people will initially use LensKit to compare the performance of
 several different recommender algorithms, to choose the algorithm that
 will be best for their purposes.  After choosing an algorithm some
 users will want to deploy it on a web site.  You can read about how to
-do that in [Web Integration](WebIntegration).  This chapter focuses on
+do that in [[Web Integration|WebIntegration]].  This chapter focuses on
 setting up and running offline evaluation experiments.
 
 Many setup problems with LensKit arise from not having a Java
@@ -35,7 +35,7 @@ JDK to use LensKit.
 [repo]: http://bitbucket.org/grouplens/lenskit
 
 The best way to get started with LensKit is to use
-[Apache Maven][maven] (or [compatible tool](MavenTools)) to
+[Apache Maven][maven] (or [[compatible tool|MavenTools]]) to
 automatically locate and download all of the Java jars your project
 will need.
 
@@ -275,7 +275,7 @@ ItemRecommender irec = rec.getItemRecommender();
 
 Once the recommender engine is created, it can be shared across threads, each of which is free to open its own recommender and interact with the system.
 
-[[Manual/Configuration|Configuring LensKit]] has further documentation on how to configure recommenders.
+[[Configuring LensKit|Configuration]] has further documentation on how to configure recommenders.
 
 ## Further Topics
 

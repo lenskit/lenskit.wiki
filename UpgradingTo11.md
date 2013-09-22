@@ -16,7 +16,7 @@ All `params` packages have been removed, with the parameters moved directly into
 
 - The previously-overloaded `@Damping` is removed:
     - Similarity damping is now configured with [o.g.l.vectors.similarity.SimilarityDamping][]
-    - [Slope-One](SlopeOne) deviation damping is now configured with [o.g.l.slopeone.DeviationDamping][]
+    - [[Slope-One|SlopeOne]] deviation damping is now configured with [o.g.l.slopeone.DeviationDamping][]
     - Baseline and normalizer mean damping is now configured with [o.g.l.baseline.MeanDamping][].
 - `@EventType` is now in `o.g.l.data.event`
 - `@SigWeightThreshold` is now in `o.g.l.vectors.similarity`
