@@ -155,3 +155,97 @@ So when you create a new sparse vector, and don't give it values, the key *domai
 The reason for this design is that a sparse vector is represented internally as a pair of arrays, one of keys and another of values, sorted by key.  This allows fast lookup by binary search (*O(lg n)*) as well as very fast linear algebra operations (*O(n)* for many operations such as dot products).
 
 Requiring the set of possible keys up front means that the vector never has to expand the arrays or reshuffle data to make room for a new key.  Setting or retrieving a value is always *O(lg n)*.  It also allows the same key storage to be shared across multiple vectors in certain cases, reducing memory use and time spent copying data around.  We find it to be a useful tradeoff for the kinds of operations that LensKit uses sparse vectors for.
+
+## Anything else?
+
+Much, much more.
+
+### Bulk operations
+
+You've already seen `fill`, which fills a vector with a value.  There is also a bulk `add`, adding a scalar to every value in the vector:
+
+```java
+MutableSparseVector msv = MutableSparseVector.create(3, 4, 5);
+msv.set(3, 1.0);
+msv.set(4, 2.0);
+msv.set(5, 1.5);
+msv.add(2.0);
+assert msv.get(3) == 3.0;
+assert msv.get(4) == 4.0;
+assert msv.get(5) == 3.5;
+```
+
+There is also a bulk `multiply(double)` which multiplies every value by a scalar.
+
+Both of these operations leave unset keys unchanged.
+
+Finally, `clear()` unsets all keys (and `unset(long)` unsets a single key).
+
+### Linear algebra operations
+
+Compute values of a single vector:
+
+```java
+SparseVector sv = ImmutableSparseVector.create(someMap);
+sv.sum();    // sum up the values (L_1 norm)
+sv.mean();   // arithmetic mean of the values
+sv.norm();   // Euclidean length of the vector (L_2 norm)
+```
+
+Compute dot products between two vectors:
+
+```java
+SparseVector sv1 = ImmutableSparseVector.create(someMap);
+SparseVector sv2 = ImmutableSparseVector.create(someOtherMap);
+sv1.dot(sv2);
+```
+
+The dot product ignores keys that are set in one vector but missing or unset in the other; it is equivalent to treating missing keys as being mapped to 0.
+
+### Pairwise modifications
+
+`MutableSparseVector` also lets you do bulk operations with another vector.  In these operations, it is always the vector that you are calling the method on that is being modified, not the vector you pass as the argument.
+
+Copy values from one vector to another:
+
+```java
+MutableSparseVector msv = MutableSparseVector.create(3,5,9);
+msv.set(otherVector);
+```
+
+You can do pairwise addition or subtraction, adding every value in `otherVector` to the corresponding value in `msv`:
+
+```java
+msv.add(otherVector);
+msv.subtract(anotherVector);
+```
+
+And do pairwise multiplication (multiply each value in both `msv` and `otherVector`, storing the result in `msv`, and leaving other keys' values unchanged):
+
+```java
+msv.multiply(otherVector);
+```
+
+All of these operations are *O(max(m,n))* where *m* and *n* are the lengths of the two vectors.
+
+## How do I convert between mutable and immutable vectors?
+
+All sparse vectors have a couple of operations for mutable/immutable conversions:
+
+- `immutable()` returns an immutable version of the vector.  If the vector is already immutable, it just returns it; otherwise, it returns an immutable copy.
+- `mutableCopy()` returns a mutable copy of the vector.  This is always a copy, so you can freely modify it and be confident that no other code will see those modifications.
+
+There is a third method supported by `MutableSparseVector`: `freeze()`.  This is like `immutable()`, with two important differences:
+
+- It tries to compact the vector.  If there are unset keys in the mutable sparse vector, then those keys are not included in the immutable vector's key domain.  This reduces the storage required by expunging unset keys.
+- It tries to reuse value storage.  If there are no unset keys, then the value array from the mutable sparse vector is reused in the immutable one.  This reduces the overhead of creating another array copy.
+
+After a mutable sparse vector has been frozen, it can no longer be used.
+
+It's a common idiom in LensKit to create a mutable vector, populate it and use it to accumulate some results, and then return a frozen version of it.  The freeze operation will either save space in the resulting vector by omitting unset keys, or it will save space and time by re-using the value storage.
+
+```java
+MutableSparseVector msv = MutableSparseVector.create(lotsaKeys);
+/* lots of math to accumulate computation results in msv */
+return msv.freeze();
+```
