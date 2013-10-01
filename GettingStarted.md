@@ -254,18 +254,16 @@ needed.
 After configuring a builder, you also need to configure your data source. The recommendation framework depends on having access to data sources via the RatingDataAccessObject interface.
 
 ```java
-LenskitConfiguration config = new LenskitConfiguration();
+ LenskitConfiguration config = new LenskitConfiguration();
 config.bind(EventDAO.class)
       .to(dataSource);
 config.bind(ItemScorer.class).to(ItemItemScorer.class);
 
 /* configure a normalizer and baseline predictor */
-config.bind(UserVectorNormalizer.class, VectorNormalizer.class)
-      .to(BaselineSubtractingNormalizer.class);
+config.bind(UserVectorNormalizer.class)
+      .to(BaselineSubtractingUserVectorNormalizer.class);
 config.bind(BaselineScorer.class, ItemScorer.class)
-      .to(ItemMeanRatingPredictor.class);
-
-DAOFactory dao = new SimpleFileRatingDAO.Factory(fileName);
+      .to(ItemMeanRatingItemScorer.class);
 
 /* get the and use the recommender */
 Recommender rec = LenskitRecommender.build(config);
