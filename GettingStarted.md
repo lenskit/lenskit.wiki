@@ -254,7 +254,8 @@ needed.
 After configuring a builder, you also need to configure your data source. The recommendation framework depends on having access to data sources via the RatingDataAccessObject interface.
 
 ```java
- LenskitConfiguration config = new LenskitConfiguration();
+EventDAO dataSource = new SimpleFileRatingDAO(new File("ratings.csv"), ",");
+LenskitConfiguration config = new LenskitConfiguration();
 config.bind(EventDAO.class)
       .to(dataSource);
 config.bind(ItemScorer.class).to(ItemItemScorer.class);
