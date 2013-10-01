@@ -33,31 +33,35 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 
 *   Group closing brace with `else`:
 
-        ::java
-            if (someCondition) {
-                foo();
-            } else {
-                bar();
-            }
+    ```java
+    if (someCondition) {
+        foo();
+    } else {
+        bar();
+    }
+    ```
 
 *   All control flow structures (conditionals and loops) must use braces or be entirely (condition and statement) on one line. That is, do this:
 
-        ::java
-            if (someCondition) {
-                foo();
-            }
-
+    ```java
+    if (someCondition) {
+        foo();
+    }
+    ```
+    
     not this:
 
-        ::java
-            if (someCondition)
-                foo();
-
+    ```java
+    if (someCondition)
+        foo();
+    ```
+    
     but this is acceptable:
 
-        ::java
-            if (someCondition) return;
-
+    ```java
+    if (someCondition) return;
+    ```
+    
     The reason for this guideline is that it is easier to review
     patches that modify conditionals if all conditional statements
     have braces.
