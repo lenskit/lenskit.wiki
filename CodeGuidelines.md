@@ -23,10 +23,11 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 
 *   Put opening brace on the end of the line:
 	    
-	    ::java
-            while (someCondition) {
-                doStuff();
-            }
+    ```java
+    while (someCondition) {
+        doStuff();
+    }
+    ```
 
 	This applies for all structures — classes, methods, control structures. If there is a really long method header or class declaration, placing the opening brace on the following line is acceptable.
 
