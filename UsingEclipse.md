@@ -18,19 +18,23 @@ If you are working on Windows, you should probably consult [[Developing on Windo
 
 ## Developing LensKit in Eclipse
 
-You can, of course, use Eclipse to develop LensKit itself.  It's
-unfortunately a bit complicated to set up, though we are working on
-trying to simplify that.
+While most LensKit developers use IntelliJ IDEA, you can use Eclipse
+to develop LensKit itself.  It's unfortunately a bit complicated to
+set up, though, especially if you want to run all the unit tests from
+within Eclipse.
 
 ### Requirements
 
 Working with the LensKit code in Eclipse requires the following
 plugins:
 
-- MercurialEclipse, installable from the Eclipse marketplace (Help / Eclipse Marketplace)
+- egit (the Eclipse Git extensions, included in recent Eclipse
+  downloads by default)
 - M2e (the Maven plugin, included by default in recent
   Java-oriented Eclipse downloads)
-- Groovy-Eclipse, also available from the marketplace.  Hint: There are larger Groovy packages available in the marketplace, but the one called Groovy-Eclipse is sufficient for LensKit.
+- Groovy-Eclipse, also available from the marketplace.  Hint: There
+  are larger Groovy packages available in the marketplace, but the one
+  called Groovy-Eclipse is sufficient for LensKit.
 - Groovy-Eclipse M2E Integration.  After installing Groovy-Eclipse
   from the Marketplace, this can be installed from the traditional
   software installer.  Choose ‘Install New Software...’ from the
@@ -47,16 +51,16 @@ you manually install M2e.
 There are several steps to importing the LensKit source code into
 Eclipse:
 
-1. Check out the LensKit source tree by selecting ‘File’ / ‘Import’
-and choosing ‘Clone exisitng repository’ (from the Mercurial
-category).  In the following dialog, enter the repository URL (the
-master tree is at <http://bitbucket.org/grouplens/lenskit>).
-2. Right-click the newly-imported ‘lenskit’ project and select
-‘Configure’ / ‘Convert to Maven project’.
-3. Right-click the ‘lenskit’ project again, choose ‘Import’ / 'Maven' / ‘Existing Maven Projects’.  
-It should auto-select the `pom.xml` files for all LensKit submodules; import
-them, and each of the LensKit modules should show up in the project
-explorer.
+1.  Check out the LensKit source tree by selecting ‘File’ / ‘Import’
+    and choosing to clone an existing Git repository.  Clone from
+    <http://github.com/grouplens/lenskit.git>, or the URL of your fork
+    of LensKit.
+2.  Right-click the newly-imported ‘lenskit’ project and select
+    ‘Configure’ / ‘Convert to Maven project’.
+3.  Right-click the ‘lenskit’ project again, choose ‘Import’ / 'Maven'
+    / ‘Existing Maven Projects’.  It should auto-select the `pom.xml`
+    files for all LensKit submodules; import them, and each of the
+    LensKit modules should show up in the project explorer.
 
 You may want to use a working set to group the LensKit projects
 together.

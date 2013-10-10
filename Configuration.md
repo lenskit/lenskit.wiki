@@ -35,7 +35,7 @@ then asks the recommender for a rating predictor, it will use an
 `ItemItemRatingPredictor`.
 
 [ItemItemRecommender]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/item/ItemItemRecommender.html
-[Grapht]: http://bitbucket.org/grouplens/grapht
+[Grapht]: http://github.com/grouplens/grapht
 
 When you look at the JavaDoc for a component implementation, such as
 [ItemItemRecommender][], you will see that it takes the components it

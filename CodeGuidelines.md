@@ -116,10 +116,9 @@ In general, we try follow a lot of the advice in [Effective Java](http://www.goo
 
 [commits]: http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
     
-Tim Pope has some [good advice][commits] about commit messages; it's
-written for Git, but applies to Mercurial as well. In LensKit, we
-don't care as much about 72-char lines, but we do like the short first
-line for a subject.
+Tim Pope has some [good advice][commits] about commit messages.  In
+LensKit, we don't care as much about 72-char lines, but we do like the
+short first line for a subject.
 
 A good commit message should therefore look like this:
 
@@ -131,6 +130,7 @@ More detailed description.
 - but only if it helps explain the project
 ```
 
-If the commit pertains to a ticket, it's good to include `refs #N`
-somewhere to link the commit to the ticket. That will make BitBucket
-automatically associate the commit with the relevant ticket.
+If the commit pertains to a ticket, it's good to include the ticket
+number (as `#N`) somewhere to link the commit to the ticket. That will
+make GitHub automatically associate the commit with the relevant
+ticket.

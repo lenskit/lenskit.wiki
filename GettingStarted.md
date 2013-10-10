@@ -32,7 +32,7 @@ JDK to use LensKit.
 ## Creating a Project
 
 [maven]: http://maven.apache.org
-[repo]: http://bitbucket.org/grouplens/lenskit
+[repo]: http://github.com/grouplens/lenskit
 
 The best way to get started with LensKit is to use
 [Apache Maven][maven] (or [[compatible tool|MavenTools]]) to

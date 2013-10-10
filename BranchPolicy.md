@@ -23,11 +23,11 @@ We therefore have four types of branches:
 
 ### Developing a New Feature
 
-New features, and bugfixes for the main line of development, are developed in feature branches.  These branches are initiated from the default branch, and are named `feature/<user>-<issue>-description`.  The description should be very short, with words separated by hyphens.  The issue is the ticket number associated with the feature or change, if there is one; if there is no ticket, just name it `feature/user-description`.  The user is just a user identifier, typically your BitBucket username.  It should be short and alphanumeric.
+New features, and bugfixes for the main line of development, are developed in feature branches.  These branches are initiated from the default branch, and are named `feature/<user>-<issue>-description`.  The description should be very short, with words separated by hyphens.  The issue is the ticket number associated with the feature or change, if there is one; if there is no ticket, just name it `feature/user-description`.  The user is just a user identifier, typically your GitHub username.  It should be short and alphanumeric.
 
 While you are developing the feature, you can push it to either the master repository or your personal fork.  Michael Ekstrand likes pushing to personal forks until the feature is ready for review.
 
-Once the feature is ready for review, push its branch to the master repository, if you have access, and submit a pull request to merge the feature branch into the default branch.  If you do not have write access to the master LensKit repository, push the change to your own fork on BitBucket and submit a pull request for merging into the LensKit default branch.
+Once the feature is ready for review, push its branch to the master repository, if you have access, and submit a pull request to merge the feature branch into the default branch.  If you do not have write access to the master LensKit repository, push the change to your own fork on GitHub and submit a pull request for merging into the LensKit default branch.
 
 ### Cutting a Release
 
