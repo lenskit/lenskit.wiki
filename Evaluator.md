@@ -123,6 +123,18 @@ algorithm("ItemItem") {
 
 Each algorithm has a name (‘PersMean’ and ‘ItemItem’).  The [[algorithm configuration|Configuration]] is based on the concept of *bindings*: binding component interfaces (e.g. `ItemScorer`) to the desired implementations (e.g. `ItemItemScorer` for item-item collaborative filtering).
 
+The personalized mean (PersMean) algorithm operates by computing user and item average offsets from the global rating.  It implements the prediction rule *p(u,i) = μ + bᵢ + bᵤ*, where *μ* is the global mean rating, *bᵢ* is the difference between the item's mean rating and the glob mean, and *bᵤ* is the mean of the differences between the user's rating for each item and that item's mean.  This is done by using `UserMeanItemScorer`, which scores items using a user average, as the `ItemScorer`, and telling it to use the item mean rating as the offset from which to compute user means (the `UserMeanBaseline`).
+
+The item-item CF algorithm (ItemItem) uses standard item-item collaborative filtering.  This is enabled by choosing `ItemItemScorer` as the item scorer implementation.  It then sets up normalization, normalizing the ratings by subtracting item means prior to computing similarities and scores.  This is done by the `UserVectorNormalizer`, which here is configured to subtract a baseline; the baseline, in turn, is set to the item mean rating.  The default settings are used for the rest of the algorithm's parameters, such as similarity function and neighborhood size.
+
+For more on configuring algorithms, see:
+
+-   [[Anatomy of an Algorithm|RecommenderAnatomy]] (describes the core components common to many algorithms, as well as LensKit baselines)
+-   [[Configuration]]
+-   The documentation for various algorithm families in the [[manual|Manual]].
+
+## Old Content
+
 Evaluation is configured using a scripting language built on Groovy. A simple configuration looks a lot like a sectioned key-value configuration file. For more sophisticated evaluation needs, the full power of Groovy is available.
 
 [EvalTask]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/EvalTask.html
