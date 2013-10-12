@@ -131,7 +131,34 @@ For more on configuring algorithms, see:
 
 -   [[Anatomy of an Algorithm|RecommenderAnatomy]] (describes the core components common to many algorithms, as well as LensKit baselines)
 -   [[Configuration]]
--   The documentation for various algorithm families in the [[manual|Manual]].
+-   The documentation for various algorithm families in the [[manual|Manual]]
+
+### Metrics
+
+Next, we set up three metrics:
+
+    metric CoveragePredictMetric
+    metric RMSEPredictMetric
+    metric NDCGPredictMetric
+
+[org.grouplens.lenskit.eval.merics.predict]: http://lenskit.grouplens.org/maven-site/apidocs/org/grouplens/lenskit/eval/metrics/predict/package-summary.html
+
+These metrics are each classes in the [org.grouplens.lenskit.eval.metrics.predict][] package.  The `metric` directive takes either a metric instance or a metric class; it will automatically instantiate the class using its default constructor.
+
+Each metric computes some measurement over the recommender's output and adds it to the evaluation output.  Each metric can produce multiple measurements that will appear in separate columns in the output file.  These metrics produce:
+
+CoveragePredictMetric
+:   Coverage and general counting statistics (you'll usually want to include it).  These include:
+    -   `NUsers`, the number of users tested
+    -   `NAttempted`, the number of predictions attempted
+    -   `NGood`, the number of predictions made
+    -   `Coverage`, the fraction of attempted predictions actually made
+
+RMSEPredictMetric
+:   Computes the RMSE of predictions with respect to actual user ratings.  It computes both per-user (`RMSE.ByUser`) and global (`RMSE.ByRating`) RMSE.
+
+NDCGPredictMetric
+:   Computes the nDCG of the prediction output, ranking items by prediction and computing the normalized discounted cumulative gain of this list using the user's rating as each item's gain.
 
 ## Old Content
 
