@@ -1,4 +1,3 @@
-## Using Eclipse
 
 If you want to use LensKit from an Eclipse project, it's pretty easy
 if your project uses Maven: just add LensKit as a dependency.  You can
