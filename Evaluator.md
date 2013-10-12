@@ -1,6 +1,66 @@
-## Using the LensKit Evaluator
+LensKit provides a flexible framework for conducting offline evaluations of recommenders. Currently, train-test evaluation of recommender prediction accuracy is supported; in the future, we will be adding additional evaluation capabilities.
 
-LensKit provides a flexible framework for conducting offline evaluations of recommenders. Currently, train-test evaluation of recommender prediction accuracy is supported; in the future, additional evaluation methods will be added.
+## Intro and Example
+
+```groovy
+import org.grouplens.lenskit.knn.item.*
+import org.grouplens.lenskit.transform.normalize.*
+
+trainTest {
+    dataset crossfold("ml-100k") {
+        source csvfile("u.data") {
+            delimiter "\t"
+            domain {
+                minimum 1.0
+                maximum 5.0
+                precision 1.0
+            }
+        }
+    }
+
+    algorithm("PersMean") {
+        bind ItemScorer to UserMeanItemScorer
+        bind (UserMeanBaseline, ItemScorer) to ItemMeanRatingItemScorer
+    }
+
+    algorithm("ItemItem") {
+        bind ItemScorer to ItemItemScorer
+        bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
+        within (UserVectorNormalizer) {
+            bind (BaselineScorer, ItemScorer) to ItemMeanRatingItemScorer
+        }
+    }
+
+    metric CoveragePredictMetric
+    metric RMSEPredictMetric
+    metric NDCGPredictMetric
+
+    output "eval-results.csv"
+}
+```
+
+This script does a few things:
+
+1.  Splits the MovieLens 100K data set into 5 partitions for cross-validation.
+2.  Generates predictions for test user/item pairs using two
+    algorithms: personalized mean and item-item CF.
+3.  Evaluates these two algorithms with three metric families:
+    coverage, RMSE, and nDCG.
+4.  Writes the evaluation results to `eval-results.csv`, one row for
+    each combination of algorithm and fold.
+
+You can then load `eval-results.csv` into R, Excel, LibreOffice, or your favorite data analysis tool to inspect and plot the algorithm performance.  So let's use R and draw a box plot of the per-user RMSE:
+
+```r
+library(ggplot2)
+library(data.table)
+results = data.table(read.csv("eval-results.csv"))
+ggplot(results[,list(RMSE=mean(RMSE.ByUser)),by=list(Algorithm,Partition)]) +
+    aes(x=Algorithm, y=RMSE) +
+    geom_boxplot()
+```
+
+![Per-user RMSE](eval-rmse.png)
 
 Evaluation is configured using a scripting language built on Groovy. A simple configuration looks a lot like a sectioned key-value configuration file. For more sophisticated evaluation needs, the full power of Groovy is available.
 
