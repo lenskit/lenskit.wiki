@@ -131,5 +131,3 @@ even if you have a JDK installed, Eclipse runs with the JRE.  You need
 to add your JDK to Eclipse's list of installed JREs (add the JDK root
 directory, e.g. `C:\Program Files\Java\jdk1.7.0_17`).  Then run the
 Maven build for the integration tests with this JRE and your external Maven.
-
-<script src="https://gist.github.com/elehack/5503475.js"></script>
