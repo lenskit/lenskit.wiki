@@ -1,6 +1,6 @@
 LensKit provides a flexible framework for conducting offline evaluations of recommenders. Currently, train-test evaluation of recommender prediction accuracy is supported; in the future, we will be adding additional evaluation capabilities.
 
-## Intro and Example
+## Warm-up Example
 
 Let's start with an example:
 
@@ -66,7 +66,62 @@ ggplot(results[,list(RMSE=mean(RMSE.ByUser)),by=list(Algorithm,Partition)]) +
 
 ![Per-user RMSE](eval-rmse.png)
 
+## Walking through the script
 
+To run an evaluation, you need four basic things:
+
+-   Data to evaluate with.
+-   Algorithms to evaluate.
+-   Metrics to measure their performance.
+-   Somewhere to put the output.
+
+In LensKit, the train-test evaluator builds and tests the algorithms on the data, measures their output with the metrics, and writes the results to a file.  The outer block, `trainTest`, tells LensKit that we want to do a train-test evaluation.  There are other commands as well, but we'll get to those later.
+
+### Input Data
+
+At the beginning of the `trainTest` block, we have the following:
+
+```groovy
+dataset crossfold("ml-100k") {
+    source csvfile("u.data") {
+        delimiter "\t"
+        domain {
+            minimum 1.0
+            maximum 5.0
+            precision 1.0
+        }
+    }
+}
+```
+
+This piece of code loads the main ratings file from the data set and prepares it for cross-validation.
+
+The first important piece is `dataset`.  It's a directive provided by `trainTest` that adds a data set to the evaluation.  You can have multiple data sets and evaluate on all of them at once.  In fact, under the hood that is what this is doing, because…
+
+The `crossfold` command takes a data set and partitions it for crossfold validation.  The result is actually *N* separate train-test data sets, one for each fold.  The `crossfold` command returns these data sets, and LensKit sees `dataset` is being invoked with a list of data sets and adds them all to the evaluation.
+
+The crossfolder operates on a data source.  In this case it is a CSV file (actually tab-separated, but LensKit calls all delimited text files CSV files).  The file name is `u.data`, the delimiter is `\t`, and it is on a 1–5 star scale with a precision of 1 star (the `domain` block specifies the domain of ratings).
+
+### Specifying the Algorithms
+
+Next comes a pair of `algorithm` blocks specifying the algorithms to test:
+
+```groovy
+algorithm("PersMean") {
+    bind ItemScorer to UserMeanItemScorer
+    bind (UserMeanBaseline, ItemScorer) to ItemMeanRatingItemScorer
+}
+
+algorithm("ItemItem") {
+    bind ItemScorer to ItemItemScorer
+    bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
+    within (UserVectorNormalizer) {
+        bind (BaselineScorer, ItemScorer) to ItemMeanRatingItemScorer
+    }
+}
+```
+
+Each algorithm has a name (‘PersMean’ and ‘ItemItem’).  The [[algorithm configuration|Configuration]] is based on the concept of *bindings*: binding component interfaces (e.g. `ItemScorer`) to the desired implementations (e.g. `ItemItemScorer` for item-item collaborative filtering).
 
 Evaluation is configured using a scripting language built on Groovy. A simple configuration looks a lot like a sectioned key-value configuration file. For more sophisticated evaluation needs, the full power of Groovy is available.
 
