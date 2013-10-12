@@ -2,6 +2,8 @@ LensKit provides a flexible framework for conducting offline evaluations of reco
 
 ## Intro and Example
 
+Let's start with an example:
+
 ```groovy
 import org.grouplens.lenskit.knn.item.*
 import org.grouplens.lenskit.transform.normalize.*
@@ -39,6 +41,8 @@ trainTest {
 }
 ```
 
+Save this script in the ML-100K directory as `eval.groovy` and run `lenskit-eval` (included in the LensKit binary distribution).
+
 This script does a few things:
 
 1.  Splits the MovieLens 100K data set into 5 partitions for cross-validation.
@@ -61,6 +65,8 @@ ggplot(results[,list(RMSE=mean(RMSE.ByUser)),by=list(Algorithm,Partition)]) +
 ```
 
 ![Per-user RMSE](eval-rmse.png)
+
+
 
 Evaluation is configured using a scripting language built on Groovy. A simple configuration looks a lot like a sectioned key-value configuration file. For more sophisticated evaluation needs, the full power of Groovy is available.
 
