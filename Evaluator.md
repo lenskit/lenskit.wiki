@@ -147,18 +147,13 @@ These metrics are each classes in the [org.grouplens.lenskit.eval.metrics.predic
 
 Each metric computes some measurement over the recommender's output and adds it to the evaluation output.  Each metric can produce multiple measurements that will appear in separate columns in the output file.  These metrics produce:
 
-CoveragePredictMetric
-:   Coverage and general counting statistics (you'll usually want to include it).  These include:
+-   `CoveragePredictMetric`: coverage and general counting statistics (you'll usually want to include it).  These include:
     -   `NUsers`, the number of users tested
     -   `NAttempted`, the number of predictions attempted
     -   `NGood`, the number of predictions made
     -   `Coverage`, the fraction of attempted predictions actually made
-
-RMSEPredictMetric
-:   Computes the RMSE of predictions with respect to actual user ratings.  It computes both per-user (`RMSE.ByUser`) and global (`RMSE.ByRating`) RMSE.
-
-NDCGPredictMetric
-:   Computes the nDCG of the prediction output, ranking items by prediction and computing the normalized discounted cumulative gain of this list using the user's rating as each item's gain.
+-   `RMSEPredictMetric`: computes the RMSE of predictions with respect to actual user ratings.  It computes both per-user (`RMSE.ByUser`) and global (`RMSE.ByRating`) RMSE.
+-   `NDCGPredictMetric`: Computes the nDCG of the prediction output, ranking items by prediction and computing the normalized discounted cumulative gain of this list using the user's rating as each item's gain.
 
 ## Old Content
 
