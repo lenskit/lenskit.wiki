@@ -288,6 +288,11 @@ metric topNnDCG {
 }
 ```
 
+As of LensKit 2.0.3, the following Top-N metrics are available:
+
+-   `topNnDCG` — normalized discounted cumulative gain
+-   `topNLength` — actual length of the top-N list (to measure truncated lists due to low coverage)
+
 ## Dumping graphs
 
 Besides `trainTest`, the LensKit evaluator also supports `dumpGraph` task that writes a GraphViz file diagramming the configuration of an evaluator:
