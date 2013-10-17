@@ -42,7 +42,7 @@ We also have a variety of documents that are useful for contributors:
 [README]: https://github.com/grouplens/lenskit/
 
 - The [README][] describes how to get the LensKit source code what is needed to start working with it.
-- The LensKit [[branching model|BranchModel]] (based on git-flow).
+- The LensKit [[branching model|BranchingModel]] (based on git-flow).
 - [[Code guidelines|CodeGuidelines]], describing the coding style we use.
 - [[Key Patterns|KeyPatterns]] we use in the LensKit code base
   (includes some naming convention notes).
