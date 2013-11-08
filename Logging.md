@@ -1,5 +1,3 @@
-## Logging in LensKit
-
 [SLF4J]: http://www.slf4j.org/
 [legacy-logging]: http://www.slf4j.org/legacy.html
 

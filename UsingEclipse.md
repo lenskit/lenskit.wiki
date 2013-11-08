@@ -1,4 +1,3 @@
-
 If you want to use LensKit from an Eclipse project, it's pretty easy
 if your project uses Maven: just add LensKit as a dependency.  You can
 do this in the POM editor (edit your project's `pom.xml` file), and
@@ -21,6 +20,8 @@ While most LensKit developers use IntelliJ IDEA, you can use Eclipse
 to develop LensKit itself.  It's unfortunately a bit complicated to
 set up, though, especially if you want to run all the unit tests from
 within Eclipse.
+
+**Note**: this page is likely out-of-date.
 
 ### Requirements
 

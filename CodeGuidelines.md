@@ -1,5 +1,3 @@
-# LensKit Code Guidelines
-
 LensKit's code follows pretty standard Java practice and style, with some particular details we additionally care about.  This document is also expected to grow and expand as we figure out how to describe more patterns we are using.
 
 Not all code in LensKit currently conforms to this style; conformity is an ongoing process. When we're working on a piece of code and find violations, we often go ahead and correct them, so long as it will not make the resulting diff too messy (e.g. add braces to control structures while reviewing/editing code).

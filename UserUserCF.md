@@ -1,5 +1,3 @@
-## User-User Collaborative Filtering
-
 [org.grouplens.lenskit.knn.user]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/knn/user/package-summary.html
 
 LensKit provides an implementation of user-user collaborative filtering, the original automatic collaborative filtering algorithm [Resnick et al., 1994].  This code lives in the `lenskit-knn` module, under the [org.grouplens.lenskit.knn.user][] package.

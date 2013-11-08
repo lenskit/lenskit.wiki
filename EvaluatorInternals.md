@@ -1,5 +1,3 @@
-## How it works
-
 [EvalScript]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/eval/script/EvalScript.html 
 Evaluation scripts are Groovy scripts, compiled as subclasses of [EvalScript][]. Using Groovy's meta-programming support for creating domain-specific languages along with builder objects, they are high-level scripts that can rather easily run evaluations.
 

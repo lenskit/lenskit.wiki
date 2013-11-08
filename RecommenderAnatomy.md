@@ -1,5 +1,3 @@
-# Anatomy of a LensKit Recommender
-
 LensKit has many different interfaces and components, so it can seem a bit hard to know where to get started with designing or implementing a new algorithm.  Hopefully this page will clear up a lot of the confusion and help you understand how LensKit thinks about recommendation.
 
 ## Scoring Items

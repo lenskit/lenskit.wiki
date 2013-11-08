@@ -1,5 +1,3 @@
-## LensKit Manual
-
 The LensKit Manual describes how to use LensKit, and how the various
 algorithms are designed.  Each section is just a normal wiki page;
 this is the table of contents and suggested reading order.

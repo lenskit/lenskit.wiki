@@ -1,5 +1,3 @@
-## Getting Started with LensKit
-
 Most people who want to work with LensKit will want to use the LensKit
 libraries to create their own projects, with their own recommenders.
 The LensKit libraries make it easier to develop your recommenders and

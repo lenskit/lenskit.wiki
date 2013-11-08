@@ -1,5 +1,3 @@
-## Recommender Components
-
 LensKit is organized around ''components'', which provide various services related to recommendation. A recommender itself provides many components; [[configuring a recommender|Configuration]] selects the implementations and parameters of the various components.
 
 ## Public Components

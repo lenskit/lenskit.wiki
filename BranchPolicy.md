@@ -1,5 +1,3 @@
-## Branching Policy
-
 [git-flow]: http://nvie.com/posts/a-successful-git-branching-model/
 
 On LensKit and Grapht, we use a branching policy based on [git-flow][].  We use the `master` branch in place of git-flow's `develop` branch, and `stable` takes the place of `master`.  So `master` is always the current trunk of development, with all completed features merged in.

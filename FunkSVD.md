@@ -1,5 +1,3 @@
-## Funk-SVD
-
 [org.grouplens.lenskit.mf.funksvd]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/mf/funksvd/package-summary.html
 [FunkSVD]: http://sifter.org/~simon/journal/20061211.html
 

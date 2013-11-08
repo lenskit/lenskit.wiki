@@ -1,6 +1,6 @@
-## Patterns and Naming in LensKit
+This page describes some key patterns that recur in LensKit.
 
-### Factory Patterns
+## Factory Patterns
 
 LensKit uses four different types of factory interfaces, each for
 slightly different purposes. We likely have too many types of factory,
