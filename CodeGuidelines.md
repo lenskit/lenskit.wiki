@@ -2,7 +2,7 @@ LensKit's code follows pretty standard Java practice and style, with some partic
 
 Not all code in LensKit currently conforms to this style; conformity is an ongoing process. When we're working on a piece of code and find violations, we often go ahead and correct them, so long as it will not make the resulting diff too messy (e.g. add braces to control structures while reviewing/editing code).
 
-In addition to the things documented here, we strongly recommend reading [Effective Java][EJ]. We try to follow a great deal of its advise in LensKit.
+In addition to the things documented here, we strongly recommend reading [*Effective Java*][EJ]. We try to follow a great deal of its advise in LensKit.
 
 [EJ]: http://www.goodreads.com/book/show/105099.Effective_Java_tm_Programming_Language_Guide
 
