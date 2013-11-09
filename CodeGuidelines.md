@@ -2,11 +2,15 @@ LensKit's code follows pretty standard Java practice and style, with some partic
 
 Not all code in LensKit currently conforms to this style; conformity is an ongoing process. When we're working on a piece of code and find violations, we often go ahead and correct them, so long as it will not make the resulting diff too messy (e.g. add braces to control structures while reviewing/editing code).
 
+In addition to the things documented here, we strongly recommend reading [Effective Java][EJ]. We try to follow a great deal of its advise in LensKit.
+
+[EJ]: http://www.goodreads.com/book/show/105099.Effective_Java_tm_Programming_Language_Guide
+
 ## Compatibility
 
 LensKit is compatible with Java 6. All LensKit code should run on Java 6 SE, using only dependencies available via Maven Central.
 
-We sometimes optimize for 7 — it is acceptable to write code that is faster in 7, or requires 7 to be fully-tuned, so long as it still works correctly in 6 (e.g. expecting `Collections.sort` to be O(n) for already-sorted lists, which is true of the TimSort algorithm used by Java 7).
+We sometimes optimize for 7 — it is acceptable to write code that is faster in 7, or requires 7 to be fully tuned, so long as it still works correctly in 6 (e.g. expecting `Collections.sort` to be O(n) for already-sorted lists, which is true of the TimSort algorithm used by Java 7).
 
 ## Naming
 
@@ -27,7 +31,7 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
     }
     ```
 
-	This applies for all structures — classes, methods, control structures. If there is a really long method header or class declaration, placing the opening brace on the following line is acceptable.
+    This applies for all structures — classes, methods, control structures. If there is a really long method header or class declaration, placing the opening brace on the following line is acceptable.
 
 *   Group closing brace with `else`:
 
@@ -71,7 +75,7 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
     *   Other spacing in expressions is based on “what's most readable”.  We generally put spaces after commas, but not always.
     *   Put a single space before the opening brace on a line.
 
-*   Wrap lines as appropriate. We prefer lines under 80 characters; longer is OK when most readable, but 120 is too long.
+*   Wrap lines as appropriate. We prefer lines under 100 characters; a little is OK when most readable, but 150 is too long. @elehack has his editor set to have a margin line at 100 characters.
 
 *   Comment when appropriate but no more.  Comments should explain why we need to do something, particularly if it is not obvious, and should explain the strategy used in methods.  We prefer clear code with meaningful names to comments that repeat the code.
 
@@ -86,7 +90,7 @@ We sometimes optimize for 7 — it is acceptable to write code that is faster in
 *   Make `equals()` relationships, when defined, well-defined, even if that detracts from their practicality.  If you can't make a usable, well-defined `equals()` method, and need one, the design may need some rethinking.  See [How to Write an Equality Method in Java][equality] for information on some of the nuances of equality methods.  They're really hard to get right.
 *   Prefer composition over inheritance, and the [Strategy pattern][strategy] over protected method overrides.  This is not to say we never use inheritance, but if behavior needs to be configurable, it should be split into a separate strategy interface/component if practical.
 
-In general, we try follow a lot of the advice in [Effective Java](http://www.goodreads.com/book/show/105099.Effective_Java_tm_Programming_Language_Guide), and are working on improving the LensKit APIs to better conform to these principles.
+In general, we try follow a lot of the advice in [*Effective Java*][EJ], and are working on improving the LensKit APIs to better conform to these principles.
 
 ## Unit Tests
 
@@ -103,12 +107,9 @@ In general, we try follow a lot of the advice in [Effective Java](http://www.goo
 
 ## Committing Code
 
-*   Use your name and e-mail address as the author. This can be done in `~/.hgrc`:
+*   Use your name and e-mail address as the author.  Git will prompt you to set this up automatically.
 
-        [ui]
-        username = Michael Ekstrand <ekstrand@cs.umn.edu>
-
-*   Make sure each commit compiles. This isn't a hard requirement, as we're using distributed version control, but it is helpful. `hg bisect` benefits greatly from compiling commits.
+*   Make sure each commit compiles. This isn't a hard requirement, as we're using distributed version control, but it is helpful. `git bisect` benefits greatly from compiling commits.
 
 ### Commit Messages
 
