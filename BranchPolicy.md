@@ -19,7 +19,7 @@ We have five types of branches:
 `hotfix/release-dscr`
 :   A hotfix-in-progress, to be released.
 
-### Developing a New Feature
+## Developing a New Feature
 
 New features, and bugfixes for the main line of development, are developed in feature branches.  These branches are initiated from the default branch, and are named `feature/<user>-<issue>-description`.  The description should be very short, with words separated by hyphens.  The issue is the ticket number associated with the feature or change, if there is one; if there is no ticket, just name it `feature/user-description`.  The user is just a user identifier, typically your GitHub username.  It should be short and alphanumeric.
 
@@ -27,6 +27,12 @@ While you are developing the feature, you can push it to either the master repos
 
 Once the feature is ready for review, push its branch to the master repository, if you have access, and submit a pull request to merge the feature branch into the default branch.  If you do not have write access to the master LensKit repository, push the change to your own fork on GitHub and submit a pull request for merging into the LensKit default branch.  In either case, Travis will proceed to try to build the code and report back to the pull request on its success.
 
-### Creating a Hotfix
+## Creating a Hotfix
 
 If there is a bug we need to fix in the released version of LensKit, this will happen in a branch called `hotfix/<version>-description`.  Branch it off of the `release/VER` branch for the release it's patching and start making the fix(es).  Release happens like it does for a real release from default, except it happens from the hotfix branch and the hotfix branch is closed after release.  Hotfixes also need to be cherry-picked into the `master` branch (with `git cherry-pick`).
+
+## Rebasing Notes
+
+The main branches `master`, `stable`, and `release/foo` may never be rebased.
+
+`feature/*` branches may be rebased by their owner (the user in the branch name), but we discourage rebasing branches that have been pushed to the @grouplens/lenskit repository.  If you expect the need to rebase a feature branch, it's usually better to push it to your personal fork of LensKit.
