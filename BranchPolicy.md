@@ -33,6 +33,4 @@ If there is a bug we need to fix in the released version of LensKit, this will h
 
 ## Rebasing Notes
 
-The main branches `master`, `stable`, and `release/foo` may never be rebased.
-
-`feature/*` branches may be rebased by their owner (the user in the branch name), but we discourage rebasing branches that have been pushed to the @grouplens/lenskit repository.  If you expect the need to rebase a feature branch, it's usually better to push it to your personal fork of LensKit.
+Do not rebase any branches pushed to the `grouplens/lenskit` repository.  If you need to rebase, do it only on local branches (or, with great care, in branches pushed to your personal LensKit fork).
