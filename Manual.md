@@ -6,6 +6,7 @@ this is the table of contents and suggested reading order.
 -   [[Configuring LensKit|Configuration]]
 -   [[Using Sparse Vectors|SparseVectors]]
 -   [[Using the Evaluator|Evaluator]]
+-   [[Data Access|DataAccess]]
 -   [[Anatomy of a Recommender|RecommenderAnatomy]]
 -   [[Common Recommender Components|Components]]
 -   [[Algorithm Families|Algorithms]]
