@@ -130,11 +130,16 @@ Other DI frameworks, such as Guice, encourage much broader use of qualifiers tha
 
 ### Groovy
 
-In the evaluator, you can use Groovy syntax to write a more fluent, English-style configuration:
+LensKit supports a Groovy-based DSL for configuration as well.  This is used in the [[evaluator|Evaluator]], and can be used by applications via the `lenskit-groovy` module.  Here is an example of a configuration in the DSL:
 
 ```groovy
-bind RatingPredictor to ItemItemRatingPredictor
+bind ItemScorer to ItemItemScorer
 within(UserVectorNormalizer) {
   bind VectorNormalizer to MeanVarianceNormalizer
 }
 ```
+
+[load]: http://lenskit.grouplens.org/maven-site/apidocs/org/grouplens/lenskit/config/ConfigHelpers.html#load%28java.io.File%29
+[ConfigurationLoader]: http://lenskit.grouplens.org/maven-site/apidocs/org/grouplens/lenskit/config/ConfigurationLoader.html
+
+You can load this by using [ConfigHelpers.load][load] or the [ConfigurationLoader][] class.
