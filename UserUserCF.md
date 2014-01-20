@@ -14,11 +14,10 @@ bind ItemScorer to UserUserItemScorer
 // use item-user mean when user-user fails
 bind (BaselineScorer,ItemScorer) to UserMeanItemScorer
 bind (UserMeanBaseline,ItemScorer) to ItemMeanRatingItemScorer
-// normalize by subtracting a baseline
-bind UserVectorNormalizer to BaselineSubtractingUserVectorNormalizer
+// normalize by subtracting the user's mean rating
 within (UserVectorNormalizer) {
     // for normalization, just center on user means
-    bind (UserMeanBaseline,ItemScorer) to GlobalMeanRatingItemScorer
+    bind VectorNormalizer to MeanCenteringVectorNormalizer
 }
 set NeighborhoodSize to 30
 ```
@@ -39,7 +38,7 @@ Here are some of the additional configuration points (‘@’ indicates a parame
 [CosineVectorSimilarity]: http://lenskit.grouplens.org/apidocs/org/grouplens/lenskit/vectors/similarity/CosineVectorSimilarity.html
 
 - [UserVectorNormalizer][] — normalizes user rating vectors prior to similarity computation and prediction.
-- [NeighborhoodFinder][] — finds neighborhoods for scoring items.  The default implementation is [SimpleNeighborhoodFinder][].
+- [NeighborhoodFinder][] — finds neighborhoods for scoring items.  The default implementation is [SimpleNeighborhoodFinder][].  Since LensKit 2.1, you can use `SnapshotNeighborhoodFinder` to embed an optimized snapshot of the ratings data into the neighborhood finder to improve performance on medium-sized data sets.
 - [UserSimilarity][] — compute similarities between users.  The default implementation, [UserVectorSimilarity][], just compares the users' vectors using a [vector similarity function][VectorSimilarity]; the default vector similarity is [CosineVectorSimilarity][].
 
 The normalizers used for prediction (where user ratings are normalized, predictions generated, and then the resulting predictions denormalized) and for comparing users can be configured separately using context-sensitive configuration.  To change the normalization for similarity-finding and leave the predict normalization unchanged, you can do this:
