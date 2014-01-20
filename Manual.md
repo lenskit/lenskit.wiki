@@ -5,6 +5,7 @@ this is the table of contents and suggested reading order.
 -   [[Getting Started|GettingStarted]]
 -   [[Configuring LensKit|Configuration]]
 -   [[Using Sparse Vectors|SparseVectors]]
+-   [[Experiment Quick Start|ExperimentQuickStart]]
 -   [[Using the Evaluator|Evaluator]]
 -   [[Data Access|DataAccess]]
 -   [[Anatomy of a Recommender|RecommenderAnatomy]]
