@@ -1,5 +1,5 @@
 LensKit is an open-source toolkit for building, researching, and
-studying recommedner systems. This is the entry point for
+studying recommender systems. This is the entry point for
 LensKit's general documentation, both for using it and developing it.
 
 You likely also want to look at the
