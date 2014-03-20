@@ -65,7 +65,7 @@ config.bind(UserVectorNormalizer.class)
 LensKit also requires a data source.  To keep things simple, we'll just use a CSV file:
 
 ~~~java
-config.addComponent(new SimpleFileRatingDAO(new File("ratings.csv"), ","));
+config.bind(EventDAO.class).to(new SimpleFileRatingDAO(new File("ratings.csv"), ","));
 ~~~
 
 ## Creating the Recommender
