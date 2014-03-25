@@ -10,7 +10,9 @@ In addition to the things documented here, we strongly recommend reading [*Effec
 
 LensKit is compatible with Java 6. All LensKit code should run on Java 6 SE, using only dependencies available via Maven Central.
 
-We sometimes optimize for 7 — it is acceptable to write code that is faster in 7, or requires 7 to be fully tuned, so long as it still works correctly in 6 (e.g. expecting `Collections.sort` to be O(n) for already-sorted lists, which is true of the TimSort algorithm used by Java 7).
+We optimize for Java 7 — it is acceptable to write code that is faster in 7, or requires 7 to be fully tuned, so long as it still works correctly in 6 (e.g. expecting `Collections.sort` to be O(n) for already-sorted lists, which is true of the TimSort algorithm used by Java 7). Currently, we do not optimize for Java 8 (at least not at the expense of Java 7).
+
+Our continuous integration builds on Travis build on Java 6, Java 7, and Java 8, failing if the build and integration tests fail on any of those platforms.
 
 ## Naming
 
