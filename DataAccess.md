@@ -11,7 +11,7 @@ LensKit's data access is all read-only.  LensKit does not provide any facilities
 
 The core element of LensKit's data model is an *event*, represented by the [Event][] interface.  An event is an action that occured between a user and an item, optionally with a timestamp.  One type of event is a [Rating][], where the user applies a preference to an item (or removes it).  Applications can define additional types of events; all event types must extend the Event interface.
 
-[Event]: http://lenskit.grouplens.org/maven-site/apidocs/org/grouplens/lenskit/data/event/Event.htm
+[Event]: http://lenskit.grouplens.org/maven-site/apidocs/org/grouplens/lenskit/data/event/Event.html
 [Rating]: http://lenskit.grouplens.org/maven-site/apidocs/org/grouplens/lenskit/data/event/Rating.html
 
 Users and items are both represented by `long` IDs.  LensKit places no restrictions on these IDs; they can be any long, positive or negative.
