@@ -9,6 +9,15 @@ LensKit provides two *archetypes* (Maven-speak for project templates) to make it
 
 You can also run LensKit directly, either with the `Main` class (in the `lenskit-cli` module) or the `lenskit` script in the binary distribution, from another build tool such as Ant, Gradle, or Make.  This page, however, shows you how to create and run an evaluation project with Maven.
 
+## Prerequisites
+
+The archetypes generate projects that have a few external dependencies.  You can modify the resulting projects to remove or alter many of these dependencies.  The requirements are:
+
+- Apache Maven (version 3 or later)
+- Java 6 or later (Java 7 or later is best)
+- Python with [Pandas](http://pandas.pydata.org/) and matplotlib to run the included analysis scripts.  You can replace these with analysis scripts in your tool of choice, such as [R](http://www.r-project.org/).
+- For the fancy archetype: a LaTeX installation with `pdflatex`.  Remove the LaTeX plugin from the generated POM file to remove this requirement.
+
 ## Creating a project
 
 ### From the command line
