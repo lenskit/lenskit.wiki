@@ -41,7 +41,7 @@ trainTest {
 }
 ```
 
-Save this script in the ML-100K directory as `eval.groovy` and run `lenskit-eval` (included in the LensKit binary distribution).
+Save this script in the ML-100K directory as `eval.groovy` and run `lenskit-eval` (included in the [LensKit binary distribution](http://lenskit.grouplens.org/downloads/) — not that this is *not* the same as the `lenskit-eval` Maven goal).
 
 This script does a few things:
 
