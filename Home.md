@@ -31,11 +31,18 @@ We love to receive contributions to LensKit.  There are many ways you can help:
 - Write and clean up API documentation
 - Implement new algorithms, either in the LensKit source tree or as external add-ons (which we highly encourage)
 
-If you've got an itch to scratch with LensKit, scratch it and send a
-pull request.  We also encourage you to discuss your ideas on the
-[mailing list][].
+If you want to fix a bug or make an improvement to LensKit, do the following:
 
-We also have a variety of documents that are useful for contributors:
+1. Fork LensKit under your account on GitHub.
+2. Create a feature branch to contain your change.  We generally start the names of such branches with `feature/`.
+3. Implement your change. If it addresses bugs, please mention the bug numbers in your commit messages (e.g. #556).
+4. Make sure all the tests pass - run `./gradlew check`.
+5. Push the change to your GitHub repository.
+6. Submit a pull request from your feature branch to the LensKit `master` branch.
+
+If you're looking for somewhere to start, we maintain a list of [easy tickets](../issues?labels=easy) that are good starting points for newcomers to the LensKit code base.  We encourage you to just get started and submit pull requests - we'll catch design & style issues in code review. And feel free to discuss issues in their comments or on the mailing list.
+
+We also have a variety of documents that are hopefully useful for contributors:
 
 [README]: https://github.com/grouplens/lenskit/
 
