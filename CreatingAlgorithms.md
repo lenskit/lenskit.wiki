@@ -159,3 +159,7 @@ public void score(long user, MutableSparseVector scores) {
     }
 }
 ```
+
+## Adding a Model
+
+**to be written**
