@@ -21,4 +21,4 @@ it will be a lot easier to build other kinds of algorithms.
 [ItemScorer]: http://lenskit.org/apidocs/org/grouplens/lenskit/ItemScorer.html
 
 LensKit computes personalized scores for items with *item scorers*.  These
-scorers are defined by classes implementing the `[ItemScorer][]` interface.
+scorers are defined by classes implementing the [ItemScorer][] interface.
