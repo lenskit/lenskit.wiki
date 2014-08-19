@@ -5,4 +5,4 @@ Things that can be introduced without breaking backwards compatibility, we will 
 ## Compatability Breaks
 
 - Java 6 will no longer be supported.
-- To support recommender component lifecycles (#456), recommenders will need to be closed.
+- To support recommender component lifecycles ([#456](/issues/456)), recommenders will need to be closed.
