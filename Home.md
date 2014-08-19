@@ -51,7 +51,5 @@ We also have a variety of documents that are hopefully useful for contributors:
 - [[Code guidelines|CodeGuidelines]], describing the coding style we use.
 - [[Key Patterns|KeyPatterns]] we use in the LensKit code base
   (includes some naming convention notes).
-- [[Development tips|DevTips]] collects various tips, tricks, and bug
-  workarounds we have found.
 
 If you want to make a code contribution, fork the main LensKit repository and submit a pull request.  When submitting a pull request via GitHub, you warrant that you either own the code or have appropriate authority to submit it, and license your changes under LensKit's copyright license (LGPLv2.1+).
