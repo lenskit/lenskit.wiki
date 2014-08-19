@@ -5,4 +5,15 @@ Things that can be introduced without breaking backwards compatibility, we will 
 ## Compatability Breaks
 
 - Java 6 will no longer be supported.
-- To support recommender component lifecycles ([#456](/issues/456)), recommenders will need to be closed.
+- To support recommender component lifecycles ([#456](/lenskit/lenskit/issues/456)), recommenders will need to be closed.
+- The short-lived `Vec` family of classes will be removed in favor of vectorz.
+
+## Development Changes
+
+- Pegdown doclet may be used for JavaDoc, to make it easier to write JavaDoc.
+
+## Data Structure Refactoring (proposed)
+
+We are considering rewriting sparse vectors to be a structure more like R's data tables ([#472](/lenskit/lenskit/issues/472)).  Instead of a vector with side channels, we will have a table that can have keys for the rows and one or more columns (one of which can be designated as primary).  Columns will support pairwise operations (dot products, etc.).
+
+We may also have the public API methods (in `lenskit-api`) not expose score/predict methods with this interface, and instead put them in LensKit-specific versions.
