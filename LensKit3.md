@@ -12,6 +12,10 @@ Things that can be introduced without breaking backwards compatibility, we will 
 
 - Pegdown doclet may be used for JavaDoc, to make it easier to write JavaDoc.
 
+## New features
+
+- Better parallelism, using fork-join from Java 7.
+
 ## Data Structure Refactoring (proposed)
 
 We are considering rewriting sparse vectors to be a structure more like R's data tables ([#472](/lenskit/lenskit/issues/472)).  Instead of a vector with side channels, we will have a table that can have keys for the rows and one or more columns (one of which can be designated as primary).  Columns will support pairwise operations (dot products, etc.).
