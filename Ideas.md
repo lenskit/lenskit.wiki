@@ -2,4 +2,4 @@ This is a grab-bag of ideas that we may or may not do someday.  They are here ra
 
 ## Integrations
 
-- Using [Redis](http://redis.io/) to store item-item models (#582)
+- Using [Redis](http://redis.io/) to store item-item models ([#582](/lenskit/lenskit/issues/582))
