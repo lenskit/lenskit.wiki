@@ -15,7 +15,7 @@ We use GitHub and a mailing list to coordinate LensKit development.
 
 1.  Create a GitHub account, if you don't have one already.
 2.  [Fork LensKit](https://github.com/lenskit/lenskit/fork) under your account
-    to create a working copy for your changes.
+    to create a staging location for your changes.
 2.  Join the [LensKit mailing list][ml].
 
 ## Software
