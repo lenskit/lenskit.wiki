@@ -35,6 +35,8 @@ In order to work on the LensKit code, you will need the following software:
 
 -   Python and [Pandas](http://pandas.pydata.org/) for running some of the integration tests.  On Linux, this can be installed from your distribution (`python-pandas` on Debian/Ubuntu).  On Mac (and Linux), you can install it with `easy_install`: `sudo easy_install pandas`.  On Windows, the easiest way to get it is probably to install [Anaconda](https://store.continuum.io/cshop/anaconda/), a scientifically-oriented Python distribution; it is also available for Active Python, and can be installed with a stock Python installation.
 
+    If you do not have Python and/or Pandas installed, the integration tests will be skipped with a warning, so the build will still succeed without this software.  These tests will be run on our CI server, so it's OK to skip them locally.
+
 ## Working with the Code
 
 Once you have installed the software, you need to check out the project locally:
