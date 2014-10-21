@@ -25,7 +25,7 @@ In order to work on the LensKit code, you will need the following software:
 [javase]: http://www.oracle.com/technetwork/java/javase/downloads/index-jsp-138363.html
 [idea]: http://www.jetbrains.com/idea/
 
--   A Java development kit.  On Mac and Windows, [download it from Oracle][javase]; on Linux, we recommend installing your distribution's OpenJDK packages.  On Debian or Ubuntu, it's `openjdk-7-jdk`; on Fedora/RHEL/CentOS, it's `java-1.7.0-openjdk-devel`.  Make sure you install the `jdk` or `devel` package so you get the Java compiler.  LensKit is compatible with Java 6, but Java 7 and later work best.
+-   A Java development kit.  On Mac and Windows, [download it from Oracle][javase]; on Linux, we recommend installing your distribution's OpenJDK packages.  On Debian or Ubuntu, it's `openjdk-7-jdk`; on Fedora/RHEL/CentOS, it's `java-1.7.0-openjdk-devel`.  Make sure you install the `jdk` or `devel` package so you get the Java compiler.  LensKit is compatible with Java 6, but Java 7 and later work best. Java 8 is fine.
 
 -   A Java development environment.  Most LensKit developers use [IntelliJ IDEA][idea]; the Community Edition is sufficient for the vast majority of LensKit work.  You can also use Eclipse or NetBeans if you prefer, but the primary developers do not have as much experience working with LensKit in those environments, so you may have to figure more things out on your own.
 
