@@ -31,7 +31,7 @@ In order to work on the LensKit code, you will need the following software:
 
 -   Git.  On Linux, this will be in your distribution's `git` package (or something with a similar name).  On recent versions of Mac OS, it is included with the developer command line tools (run `xcode-select --install`), or you can install a newer version with [brew](http://brew.sh).  On Windows, [download it directly](http://git-scm.com/) or use [Chocolatey](http://chocolatey.org/packages/git).
 
--   On Mac and Windows, [SourceTree][http://www.sourcetreeapp.com/] is a very useful tool for more advanced Git operations.  IntelliJ has good integrated Git support, but some of the developers still turn to SourceTree on a regular basis.
+-   On Mac and Windows, [SourceTree](http://www.sourcetreeapp.com/) is a very useful tool for more advanced Git operations.  IntelliJ has good integrated Git support, but some of the developers still turn to SourceTree on a regular basis.
 
 -   Python and [Pandas](http://pandas.pydata.org/) for running some of the integration tests.  On Linux, this can be installed from your distribution (`python-pandas` on Debian/Ubuntu).  On Mac (and Linux), you can install it with `easy_install`: `sudo easy_install pandas`.  On Windows, the easiest way to get it is probably to install [Anaconda](https://store.continuum.io/cshop/anaconda/), a scientifically-oriented Python distribution; it is also available for Active Python, and can be installed with a stock Python installation.
 
