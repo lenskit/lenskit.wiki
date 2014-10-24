@@ -2,27 +2,10 @@ LensKit is an open-source toolkit for building, researching, and
 studying recommender systems. This is the entry point for
 LensKit's general documentation, both for using it and developing it.
 
-You likely also want to look at the
-[home page](http://lenskit.grouplens.org), which houses release
-information and news.
+This wiki focuses on documentation related to developing LensKit.  For information on downloading and using LensKit, see the [LensKit home page](http://lenskit.org).
 
 [paper]: http://dx.doi.org/10.1145/2043932.2043958
 [mailing list]: https://wwws.cs.umn.edu/mm-cs/listinfo/lenskit
-
-## I want to use LensKit
-
-Great!  The easiest way to start using LensKit is with Maven, either
-adding it as a dependency to your project or creating a new
-recommender evaluation project.  Our
-[Getting Started guide](GettingStarted) has more information on
-getting your first LensKit project up and running.
-
-* [[LensKit Manual|Manual]]
-* [[Research using LensKit|Research]]
-
-If you use LensKit in published research, please cite our paper “[Rethinking the Recommender Research Ecosystem: Reproducibility, Openness, and LensKit](http://dx.doi.org/10.1145/2043932.2043958)”.
-
-## I want to contribute to LensKit
 
 We love to receive contributions to LensKit.  There are many ways you can help:
 
