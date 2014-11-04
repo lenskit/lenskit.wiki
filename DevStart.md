@@ -51,15 +51,16 @@ Once you have installed the software, you need to check out the project locally:
 
 2.  Make sure you can run the tests.  The `check` Gradle task runs all the tests for LensKit; on the command line, you can run `./gradlew check`.  You can also run this task from IntelliJ's Gradle pane.
 
-3.  Create a branch for your new work.  We do our work in Git branches; see [[BranchPolicy]].  In IntelliJ, you can do this by going to ‘VCS’ → ‘VCS Operations Popup’, choosing ‘Branches’, and finally ‘New Branch’.  Name your branch `feature/user-some-description`.
+3. [Find something to work on](https://github.com/lenskit/lenskit/labels/easy).
 
-4.  Make your changes.
+4.  Create a branch for your new work.  We do our work in Git branches; see [[BranchPolicy]].  In IntelliJ, you can do this by going to ‘VCS’ → ‘VCS Operations Popup’, choosing ‘Branches’, and finally ‘New Branch’.  Name your branch `feature/user-some-description`.
 
-5.  Commit the changes, and push them to your fork of LensKit.
+5.  Make your changes.
 
-6.  Through the GitHub web UI, create a *pull request* asking us to merge changes from your branch to the LensKit `master` branch.
+6.  Commit the changes, and push them to your fork of LensKit.
 
-7.  Iterate on the feedback provided in code review.
+7.  Through the GitHub web UI, create a *pull request* asking us to merge changes from your branch to the LensKit `master` branch.
 
-8.  Once the changes are merged, make sure you have the latest LensKit code.  Switch to the `master` branch on your repository (you can do this with the ‘Branches’ popup in IntelliJ), fetch new changes from the upstream repository (`git fetch upstream`), and merge (`git merge`).  IntelliJ and SourceTree can both help you with this.
+8.  Iterate on the feedback provided in code review.
 
+9.  Once the changes are merged, make sure you have the latest LensKit code.  Switch to the `master` branch on your repository (you can do this with the ‘Branches’ popup in IntelliJ), fetch new changes from the upstream repository (`git fetch upstream`), and merge (`git merge`).  IntelliJ and SourceTree can both help you with this.
