@@ -33,7 +33,7 @@ In order to work on the LensKit code, you will need the following software:
 
 -   On Mac and Windows, [SourceTree](http://www.sourcetreeapp.com/) is a very useful tool for more advanced Git operations.  IntelliJ has good integrated Git support, but some of the developers still turn to SourceTree on a regular basis.
 
--   Python and [Pandas](http://pandas.pydata.org/) for running some of the integration tests.  On Linux, this can be installed from your distribution (`python-pandas` on Debian/Ubuntu).  On Mac (and Linux), you can install it with `easy_install`: `sudo easy_install pandas`.  On Windows, the easiest way to get it is probably to install [Anaconda](https://store.continuum.io/cshop/anaconda/), a scientifically-oriented Python distribution; it is also available for Active Python, and can be installed with a stock Python installation.
+-   Python and [Pandas](http://pandas.pydata.org/) for running some of the integration tests.  On Linux, this can be installed from your distribution (`python-pandas` on Debian/Ubuntu).  On Mac (and Linux), you can install it with `easy_install`: `sudo easy_install pandas`.  On Windows, the easiest way to get it is to install [Anaconda](https://store.continuum.io/cshop/anaconda/), a scientifically-oriented Python distribution. If you do not want the full Anaconda download, use [miniconda](http://conda.pydata.org/miniconda.html) and install Pandas using the `conda` package manager.
 
     If you do not have Python and/or Pandas installed, the integration tests will be skipped with a warning, so the build will still succeed without this software.  These tests will be run on our CI server, so it's OK to skip them locally.
 
