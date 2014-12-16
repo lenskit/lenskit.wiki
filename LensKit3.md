@@ -6,6 +6,7 @@ LensKit 3 will focus on providing a *stable*, *usable* platform for recommender 
 
 - Reduce the amounts of nonstandard stuff we implement
 - Improve configuration and startup for common use cases
+- Make evaluator more easily usable and extensible
 
 ## Compatability Breaks
 
