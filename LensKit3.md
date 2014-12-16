@@ -4,6 +4,9 @@ This page is for planning the development of LensKit 3.0.  The [milestone](https
 
 LensKit 3 will focus on providing a *stable*, *usable* platform for recommender systems R&D and education.  A lot of our work will be aimed at improving the long-term stability, usability, and documentation status.
 
+- Reduce the amounts of nonstandard stuff we implement
+- Improve configuration and startup for common use cases
+
 ## Compatability Breaks
 
 - Java 6 will no longer be supported.
