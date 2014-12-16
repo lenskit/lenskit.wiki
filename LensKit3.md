@@ -1,6 +1,8 @@
 This page is for planning the development of LensKit 3.0.  The [milestone](https://github.com/lenskit/lenskit/milestones/3.0) will collect concrete tickets pertaining to the development.
 
-Things that can be introduced without breaking backwards compatibility, we will try to bring in to a 2.x release.
+## Focuses
+
+LensKit 3 will focus on providing a *stable*, *usable* platform for recommender systems R&D and education.  A lot of our work will be aimed at improving the long-term stability, usability, and documentation status.
 
 ## Compatability Breaks
 
