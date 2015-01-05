@@ -10,7 +10,8 @@ LensKit 3 will focus on providing a *stable*, *usable* platform for recommender 
 
 ## Compatability Breaks
 
-- Java 6 will no longer be supported.  We are considering dropping Java 7 support as well, and have a [survey of Java version requirements](https://docs.google.com/spreadsheets/d/1UwOJG89KZvAAv8_Hg0JNxkmizgZzvGa-I7V4uYKNXug/edit?usp=sharing).
+- Java 6 will no longer be supported.  
+- Java 7 will still be supported, pending reassessment in the summer. We considered dropping Java 7 support as well, and have a [survey of Java version requirements](https://docs.google.com/spreadsheets/d/1UwOJG89KZvAAv8_Hg0JNxkmizgZzvGa-I7V4uYKNXug/edit?usp=sharing).
 - To support recommender component lifecycles ([#456](/lenskit/lenskit/issues/456)), recommenders will need to be closed.
 - The short-lived `Vec` family of classes will be removed in favor of vectorz.
 
