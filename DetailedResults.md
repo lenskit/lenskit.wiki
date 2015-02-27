@@ -52,5 +52,3 @@ public class ItemItemScorer implements ItemScorer<ItemItemDetails> {
 Now, rather than having a very complicated thing with side channels, and mystically knowing what channels to use, you can instead know that you're working with an `ItemItemScorer`, and from there have statically compiled and type-safe access to the details.
 
 If details are inexpensive to compute, then `predict` and `predictWithDetails` can both return the details.
-
-We might want to split `ItemScorer` and `DetailedItemScorer`, so that we can have scorers that report no details with simplified overhead (removing the type parameter syntax when we don't care about score details).
