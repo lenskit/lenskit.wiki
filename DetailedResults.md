@@ -28,7 +28,7 @@ We extend this with a *detailed* score results class:
 
 ```java
 public interface DetailedScoreResults<D> extends ScoreResults {
-    double getDetails(long key);
+    D getDetails(long key);
 }
 ```
 
