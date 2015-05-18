@@ -4,6 +4,8 @@ This page describes how to get set up to contribute to LensKit.  The [README][]
 has some details on importing and working with the source code, but these
 instructions are to get the things needed to be a LensKit contributor.
 
+For a general introduction to patch submission workflows in Git, see <https://github.com/asmeurer/git-workflow>.
+
 > **Note:** You do not need to do this if you just want to *use* LensKit in
 > your own project.
 
@@ -41,13 +43,13 @@ In order to work on the LensKit code, you will need the following software:
 
 Once you have installed the software, you need to check out the project locally:
 
-1.  Clone the LensKit sources.  We recommend cloning your fork (that you created up in the beginning of these instructions), and adding the main LensKit repository as a second remote.
+1.  Clone the LensKit sources.  We recommend cloning the master repository, and then adding your fork as a second remote..
 
-    In IntelliJ, you can ‘Check out a new project from VCS’.  Enter `https://github.com/<user>/lenskit.git` as the URL (or `git@github.com:<user>/lenskit.git`, if you want to use SSH to talk to GitHub).
+    In IntelliJ, you can ‘Check out a new project from VCS’.  Enter `https://github.com/lenskit/lenskit.git` as the URL.
 
-    To add the master repostiory as a second remote, use SourceTree or the command line.  On the command line, you can run:
+    To add the your repostiory as a second remote, use SourceTree or the command line.  On the command line, you can run:
 
-        $ git remote add upstream https://github.com/lenskit/lenskit.git
+        $ git remote add mine git@github.com:<user>/lenskit.git
 
 2.  Make sure you can run the tests.  The `check` Gradle task runs all the tests for LensKit; on the command line, you can run `./gradlew check`.  You can also run this task from IntelliJ's Gradle pane.
 
@@ -57,10 +59,12 @@ Once you have installed the software, you need to check out the project locally:
 
 5.  Make your changes.
 
-6.  Commit the changes, and push them to your fork of LensKit.
+6.  Commit the changes, and push them to your fork of LensKit:
+
+        git push -u mine feature/me-my-feature
 
 7.  Through the GitHub web UI, create a *pull request* asking us to merge changes from your branch to the LensKit `master` branch.
 
 8.  Iterate on the feedback provided in code review.
 
-9.  Once the changes are merged, make sure you have the latest LensKit code.  Switch to the `master` branch on your repository (you can do this with the ‘Branches’ popup in IntelliJ), fetch new changes from the upstream repository (`git fetch upstream`), and merge (`git merge`).  IntelliJ and SourceTree can both help you with this.
+9.  Once the changes are merged, make sure you have the latest LensKit code.  Switch to the `master` branch on your repository (you can do this with the ‘Branches’ popup in IntelliJ), and pull new changes (`git pull`).  IntelliJ and SourceTree can both help you with this.
