@@ -28,3 +28,7 @@ LensKit 3 will focus on providing a *stable*, *usable* platform for recommender 
 We are considering rewriting sparse vectors to be a structure more like R's data tables ([#472](/lenskit/lenskit/issues/472)).  Instead of a vector with side channels, we will have a table that can have keys for the rows and one or more columns (one of which can be designated as primary).  Columns will support pairwise operations (dot products, etc.).
 
 We may also have the public API methods (in `lenskit-api`) not expose score/predict methods with this interface, and instead put them in LensKit-specific versions.
+
+## New Evaluator
+
+The evaluator will be redone to be driven from the command line and Gradle, and configured via JSON specification files.
