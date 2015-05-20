@@ -30,6 +30,8 @@ We are considering rewriting sparse vectors to be a structure more like R's data
 
 We may also have the public API methods (in `lenskit-api`) not expose score/predict methods with this interface, and instead put them in LensKit-specific versions.
 
+Let's try to get rid of the entire data structures module.
+
 ## New Evaluator
 
 The evaluator will be redone to be driven from the command line and Gradle, and configured via JSON specification files.
