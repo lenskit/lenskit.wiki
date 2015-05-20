@@ -22,6 +22,7 @@ LensKit 3 will focus on providing a *stable*, *usable* platform for recommender 
 ## New features
 
 - Better parallelism, using fork-join from Java 7.
+- Better error handling ([#722](https://github.com/lenskit/lenskit/issues/722))
 
 ## Data Structure Refactoring (proposed)
 
