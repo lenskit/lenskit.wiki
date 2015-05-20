@@ -26,6 +26,8 @@ LensKit 3 will focus on providing a *stable*, *usable* platform for recommender 
 
 ## Data Structure Refactoring (proposed)
 
+This is tracked by [#730](https://github.com/lenskit/lenskit/issues/730).
+
 We are considering rewriting sparse vectors to be a structure more like R's data tables ([#472](/lenskit/lenskit/issues/472), [[ReplacingSparseVectors]]).  Instead of a vector with side channels, we will have a table that can have keys for the rows and one or more columns (one of which can be designated as primary).  Columns will support pairwise operations (dot products, etc.).
 
 We may also have the public API methods (in `lenskit-api`) not expose score/predict methods with this interface, and instead put them in LensKit-specific versions.
