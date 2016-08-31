@@ -11,7 +11,7 @@ For a general introduction to patch submission workflows in Git, see <https://gi
 
 ## Online Accounts
 
-[ml]: https://wwws.cs.umn.edu/mm-cs/listinfo/lenskit
+[ml]: https://groups.google.com/forum/#!forum/lenskit-recsys
 
 We use GitHub and a mailing list to coordinate LensKit development.
 
