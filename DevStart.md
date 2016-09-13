@@ -39,13 +39,13 @@ In order to work on the LensKit code, you will need the following software:
 
 Once you have installed the software, you need to check out the project locally:
 
-1.  Clone the LensKit sources.  We recommend cloning the master repository, and then adding your fork as a second remote..
+1.  Clone the LensKit sources.  We recommend cloning the your fork, and then adding the main repository as a second remote.
 
-    In IntelliJ, you can ‘Check out a new project from VCS’.  Enter `https://github.com/lenskit/lenskit.git` as the URL.
+    In IntelliJ, you can ‘Check out a new project from VCS’.  Enter `git@gitgithub.com:<username>/lenskit.git` as the URL.
 
-    To add the your repostiory as a second remote, use SourceTree or the command line.  On the command line, you can run:
+    To add the upstream repository as a second remote, use SourceTree or the command line.  On the command line, you can run:
 
-        $ git remote add mine git@github.com:<user>/lenskit.git
+        $ git remote add upstream https://github.com/lenskit/lenskit.git
 
 2.  Make sure you can run the tests.  The `check` Gradle task runs all the tests for LensKit; on the command line, you can run `./gradlew check`.  You can also run this task from IntelliJ's Gradle pane.
 
