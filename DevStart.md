@@ -33,7 +33,7 @@ In order to work on the LensKit code, you will need the following software:
 
 -   Git.  On Linux, this will be in your distribution's `git` package (or something with a similar name).  On recent versions of Mac OS, it is included with the developer command line tools (run `xcode-select --install`), or you can install a newer version with [brew](http://brew.sh).  On Windows, [download it directly](http://git-scm.com/) or use [Chocolatey](http://chocolatey.org/packages/git).
 
--   On Mac and Windows, [SourceTree](http://www.sourcetreeapp.com/) is a very useful tool for more advanced Git operations.  IntelliJ has good integrated Git support, but some of the developers still turn to SourceTree on a regular basis.
+-   (Optional) A Git GUI such as SourceTree or GitKrakken.
 
 ## Working with the Code
 
