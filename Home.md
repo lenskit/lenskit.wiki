@@ -2,7 +2,7 @@ LensKit is an open-source toolkit for building, researching, and
 studying recommender systems. This is the entry point for
 LensKit's general documentation, both for using it and developing it.
 
-This wiki focuses on documentation related to developing LensKit.  For information on downloading and using LensKit, see the [LensKit home page](http://lenskit.org).
+This wiki focuses on documentation related to **developing** LensKit.  For information on downloading and **using** LensKit, see the [LensKit home page](http://lenskit.org).
 
 [paper]: http://dx.doi.org/10.1145/2043932.2043958
 [mailing list]: https://wwws.cs.umn.edu/mm-cs/listinfo/lenskit
