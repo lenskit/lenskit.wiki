@@ -32,4 +32,4 @@ Then use the `-SNAPSHOT` version of LensKit (e.g. `3.0-SNAPSHOT`) in your depend
 
 If you are using the Gradle plugin, you need to do this twice: once in the `buildscript` block, and one in the main build file content.
 
-Now LensKit will use your custom repository.
+Now LensKit will use your custom repository.  Whenever you need to update your custom LensKit version, just rerun the `installForTesting` task and copy the results into project or experiment's `lenskit-current-repo` directory.
