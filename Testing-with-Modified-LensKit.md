@@ -2,23 +2,29 @@ When you make changes to LensKit, it's often useful to test them in another expe
 
 There are two main steps to doing this:
 
-1. Deploy LensKit to a local repository.
-2. Use the local repository in the experiment.
+1. Building LensKit into a directory where it can be used as dependencies.
+2. Use that directory in your project.
 
-## Deploying LensKit
+## Building LensKit
 
-The `install` task in LensKit's Gradle build setup will deploy compiled `jar`s to the Maven local repository:
+The `installForTesting` task in LensKit's Gradle build setup will create a Maven repository under `build/lenskit-current-repo` that contains LensKit built from your current source directory:
 
-    ./gradlew install
+    ./gradlew installForTesting
 
-## Using Modified LensKit
+You can also run this task from the IntelliJ 'Gradle' pane.
 
-Gradle does not consult the local Maven repository by default.  To make it do so, make the following modification:
+## Using the Modified LensKit
 
+Copy the `lenskit-current-repo` directory (under `build`) to your project (e.g. LensKit experiment) where you want to use the test version of LensKit.
+
+Then add the following code to your `build.gradle`:
 ```groovy
 repositories {
-    mavenLocal()
-    /* other repositories, such as mavenCentral() */
+    /* Use local version of LensKit. This needs to be the first repository. */
+    maven {
+        url project.uri('lenskit-current-repo')
+    }
+    /* other Maven repositories such as mavenCentral() */
 }
 ```
 
@@ -26,24 +32,4 @@ Then use the `-SNAPSHOT` version of LensKit (e.g. `3.0-SNAPSHOT`) in your depend
 
 If you are using the Gradle plugin, you need to do this twice: once in the `buildscript` block, and one in the main build file content.
 
-The `mavenLocal()` invocation must go *before* others, particularly before the Sonatype snapshot repository, because Gradle uses the first repository that can provide a dependency.
-
-This then causes a problem when you're done testing: if you don't delete the deployed LensKit from `~/.m2/repository`, then it will keep using it even after newer LensKit snapshots are published.
-
-What Michael does is to hide the `mavenLocal()` call behind an option:
-
-```groovy
-repositories {
-    if (project.findProperty('useMavenLocal') == 'yes') {
-        mavenLocal()
-    }
-}
-```
-
-Then, you can create a `gradle.properties` file with the following line:
-
-```properties
-useMavenLocal=yes
-```
-
-And that will enable using the Maven local repository, and it can easily be disabled later.
+Now LensKit will use your custom repository.
